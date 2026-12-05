@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>KM Fotografía · Motion ad 2026</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="src/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./node_modules/three/build/three.module.js",
+  "three/addons/": "./node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="whip" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+    <feGaussianBlur id="whipBlur" stdDeviation="0 0" edgeMode="duplicate"/>
+  </filter>
+</svg>
+
+<div id="stage">
+  <div id="world">
+    <div id="bgBase" class="bg"></div>
+    <div id="bgReveal" class="bg"></div>
+    <div id="bgGlow"></div>
+    <canvas id="gl"></canvas>
+    <canvas id="dof"></canvas>
+    <canvas id="fx"></canvas>
+
+    <!-- ============ TYPE LAYER ============ -->
+    <div id="type">
+
+      <!-- S1 · gancho -->
+      <div class="blk top center" id="s1a">
+        <div class="h1 navy" data-split>Hay días</div>
+        <div class="h1 navy" data-split>que merecen</div>
+      </div>
+      <div class="blk top center" id="s1b">
+        <div class="h1 navy" data-split>durar toda</div>
+        <div class="h1 serif grad-tang" data-split>la vida.</div>
+      </div>
+
+      <!-- S2 · héroe -->
+      <div class="blk top center" id="s2">
+        <div class="eyebrow cream" data-split>COLECCIÓN GOLD · PHOTOBOOK</div>
+        <div class="h1 white" data-split>Formato XL.</div>
+        <div class="sub mauve" data-split>30×60 cm · 50 fotografías · 8 hojas</div>
+      </div>
+
+      <!-- S3 · detalle -->
+      <div class="blk top center" id="s3">
+        <div class="eyebrow navy60" data-split>HECHO PARA ATESORAR</div>
+        <div class="h1 navy" data-split>Pasta cristal.</div>
+        <div class="sub navy70" data-split>Con material del color de tu vestido.</div>
+      </div>
+
+      <!-- S4 · apertura -->
+      <div class="blk top center" id="s4a">
+        <div class="stats">
+          <div class="stat"><span class="num tang" id="c50">50</span><span class="lbl navy70">fotografías</span></div>
+          <div class="stat"><span class="num tang" id="c8">8</span><span class="lbl navy70">hojas</span></div>
+        </div>
+      </div>
+      <div class="blk top center" id="s4b">
+        <div class="h1 navy" data-split>Tu historia,</div>
+        <div class="h1 serif grad-emer" data-split>bien contada.</div>
+      </div>
+
+      <!-- S5 · cenital -->
+      <div class="blk top center" id="s5">
+        <div class="h1 navy" data-split>Del archivo digital</div>
+        <div class="h1 serif grad-emer" data-split>a tus manos.</div>
+      </div>
+      <div class="tag" id="tg20"><b>20×30</b><span>Carta</span></div>
+      <div class="tag" id="tg15"><b>15×20</b><span>Media carta</span></div>
+      <div class="tag" id="tg10"><b>10×15</b><span>Postal</span></div>
+      <div class="tag" id="tgBox"><b>Caja</b><span>con moño</span></div>
+
+      <!-- S6 · sellos -->
+      <div class="blk top center" id="s6">
+        <div class="h1 white" data-split>Junta 5 sellos,</div>
+        <div class="h1 serif white" data-split>la sesión es nuestra.</div>
+      </div>
+      <div class="badge" id="s6badge"><span class="spark">✦</span><span><b>Sesión de regalo</b><small>20 fotos al completar 5 sellos</small></span></div>
+
+      <!-- S7 · cotizador -->
+      <div class="blk top center" id="s7">
+        <div class="eyebrow peach" data-split>SESIONES DESDE</div>
+        <div class="h1 white price" id="s7price">$79.900</div>
+      </div>
+      <div id="card3d">
+        <div id="card">
+          <div class="c-eyebrow">CALCULADORA DE COLECCIONES</div>
+          <div class="c-title">Crea tu cotización</div>
+          <div class="c-sub">Todo a tu medida, sin salir de aquí.</div>
+          <div class="c-tabs"><span>Eventos</span><span class="on">Sesiones</span></div>
+          <div class="c-list">
+            <div class="row" id="r0"><div><b>Esencial</b><small>45 minutos · 15 fotos</small></div><em>$79.900</em></div>
+            <div class="row" id="r1"><div><b>Plus</b><small>1 hora · 20 fotos</small></div><em>$89.900</em></div>
+            <div class="row" id="r2"><div><b>Premium</b><small>2 horas · 25 fotos</small></div><em>$99.900</em></div>
+            <div class="row" id="r3"><div><b>Gold <i>La más completa</i></b><small>2 horas · 30 fotos</small></div><em>$119.900</em></div>
+          </div>
+          <div class="c-total"><div><span>TOTAL ESTIMADO</span><small>Precios en pesos colombianos (COP)</small></div><strong id="total">$0</strong></div>
+          <div class="c-btn" id="cbtn"><span class="ripple" id="ripple"></span><span class="lbl" id="btnLbl">Enviar cotización por WhatsApp&nbsp;↗</span></div>
+        </div>
+      </div>
+      <div id="finger"></div>
+
+      <!-- S8 · cierre -->
+      <div class="blk top center" id="s8a">
+        <div class="sub2 navy70" data-split>Reserva tu fecha con tiempo:</div>
+        <div class="h2 navy" data-split>la agenda es limitada.</div>
+      </div>
+      <div class="blk center" id="s8b">
+        <div class="logo"><span class="km">KM<span class="dot">.</span></span><span class="lab">FOTOGRAFÍA<small>MEDELLÍN · COLECCIONES 2026</small></span></div>
+        <div class="cta" id="cta"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2.6a9.4 9.4 0 0 0-8.1 14.1L2.6 21.4l4.8-1.3A9.4 9.4 0 1 0 12 2.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.6 7.6c.3-.5.6-.5.9-.5h.6c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.1.4 0 .6a7 7 0 0 0 3.3 2.9c.2.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .5-.2 1.2-.7 1.6-.6.5-1.4.8-2.3.6a10.6 10.6 0 0 1-6.6-6c-.4-1.1-.1-2.4.3-3.2Z" fill="currentColor"/></svg></span><span class="t"><b>Escribir por WhatsApp</b><small>+57 300 579 4428</small></span></div>
+        <div class="handle">@km_fotografo01</div>
+      </div>
+    </div>
+  </div>
+  <canvas id="grain"></canvas>
+  <div id="vignette"></div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
