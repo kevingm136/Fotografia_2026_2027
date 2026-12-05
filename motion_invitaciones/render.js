@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 
 const SIZES = { V: [1080, 1920], S: [1080, 1080], L: [1920, 1080] };
-const FPS = 30, DUR = 15;
+const FPS = 30;
 
 (async () => {
   const fmt = (process.argv[2] || 'V').toUpperCase();
@@ -31,13 +31,14 @@ const FPS = 30, DUR = 15;
   const out = process.argv[3] || path.join(__dirname, `out_${fmt}.mp4`);
   const tmp = out.replace(/\.mp4$/, '.tmp.mp4');
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', tmp],
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-movflags', '+faststart', tmp],
     { stdio: ['pipe', 'inherit', 'inherit'] });
-  const N = FPS * DUR;
+  const DUR = await page.evaluate(() => window.DUR);
+  const N = Math.round(FPS * DUR);
   for (let i = 0; i < N; i++) {
     const t = i / FPS;
     await page.evaluate(([t, f]) => window.render(t, f), [t, i]);
-    const buf = await page.screenshot({ type: 'jpeg', quality: 95 });
+    const buf = await page.screenshot({ type: 'png' });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 60 === 0) process.stdout.write(`${fmt} ${i}/${N}\n`);
   }

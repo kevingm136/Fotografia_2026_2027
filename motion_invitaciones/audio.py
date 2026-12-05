@@ -3,7 +3,7 @@ Original, royalty-free: generated here with numpy. Output: audio.wav (48 kHz ste
 import numpy as np, wave
 
 SR = 48000
-DUR = 15.0
+DUR = 46.0
 N = int(SR * DUR)
 rng = np.random.default_rng(3)
 L = np.zeros(N); R = np.zeros(N)
@@ -107,9 +107,9 @@ chords = [[62, 66, 69, 74], [59, 62, 66, 71], [55, 59, 62, 67], [57, 61, 64, 69]
 bass = [38, 35, 31, 33]
 mus_L = np.zeros(N); mus_R = np.zeros(N)
 saveL, saveR = L.copy(), R.copy()
-for ci in range(8):
+for ci in range(23):
     t0 = ci * 2.0
-    if t0 >= 13.0: break
+    if t0 >= 40.0: break
     ch = chords[ci % 4]
     for j, m in enumerate(ch):
         add(note(mtof(m), 2.1, 'pad'), t0, 0.045, pan=(-0.5 + j / 3))
@@ -117,17 +117,17 @@ for ci in range(8):
     # arpeggio plucks on 8ths
     for k in range(8):
         tt = t0 + k * 0.25
-        if 11.0 <= tt < 13.0 and k % 2: continue
+        if (35.0 <= tt < 40.0 or tt < 3.5) and k % 2: continue
         m = ch[[0, 2, 1, 3, 2, 1, 3, 2][k]] + 12
         add(note(mtof(m), 0.4, 'pluck'), tt, 0.05, pan=0.35 if k % 2 else -0.35)
 # final resolve chord at the logo
 for j, m in enumerate([50, 62, 66, 69, 74, 78]):
-    add(note(mtof(m), 2.0, 'pad'), 13.0, 0.05, pan=(-0.6 + j / 4))
-add(shimmer(86), 13.05, 0.22)
+    add(note(mtof(m), 5.5, 'pad'), 40.1, 0.05, pan=(-0.6 + j / 4))
+add(shimmer(86), 40.2, 0.22)
 # drums: build from 2.0, calm (no drums) 11.0–13.0
 for b in range(int(DUR / BEAT)):
     t = b * BEAT
-    if t < 2.0 or 11.0 <= t < 13.0 or t >= 13.0: continue
+    if t < 3.5 or 35.0 <= t: continue
     add(kick(), t, 0.55)
     if b % 2 == 1: add(snap(), t, 0.10)
     add(hat(), t + 0.25, 0.10, pan=0.3)
@@ -137,35 +137,50 @@ L[:] = 0; R[:] = 0
 
 # ---------------- SFX (lead visual impact by ~2 frames) ----------------
 lead = 2 / 30
-add(whoosh(0.4), 0.0, 0.35)                      # envelope drop
-add(hit(48), 0.42 - lead, 0.55)                  # envelope lands
-add(paper(), 0.72, 0.35)                         # flap opens
-add(paper(), 1.05, 0.25, pan=0.2)                # card slides out
-add(whoosh(0.5), 1.55, 0.45)                     # push-in to hero card
-add(shimmer(91), 2.55, 0.12)                     # foil sheen
-for c in (4.0, 5.5):                             # whip pans
+add(whoosh(0.4), 0.0, 0.35)
+add(hit(48), 0.42 - lead, 0.55)
+add(paper(), 1.55, 0.35)
+add(paper(), 1.95, 0.25, pan=0.2)
+add(whoosh(0.5), 2.2, 0.4)
+add(shimmer(91), 4.9, 0.1)
+for i in range(3): add(paper(), 7.6 + i * 0.12, 0.25, pan=(-0.5 + i * 0.5))
+add(shimmer(91), 10.5, 0.1)
+for c in (11.6, 14.3):
     add(whoosh(0.42), c - 0.36, 0.7, pan=-0.4)
-add(hit(40), 4.5 - lead, 0.6)                    # wax seal stamp
-add(snap(), 4.5 - lead, 0.25)
-add(click(), 6.95, 0.9)                          # tap
-add(note(mtof(93), 0.6, 'bell'), 7.04, 0.25)     # confirmed chime
-add(note(mtof(100), 0.6, 'bell'), 7.12, 0.2)
-add(whoosh(0.4), 7.72, 0.6)                      # push-in from phone
-add(shimmer(88), 9.0, 0.16, pan=0.3)             # colour reveal
-add(shimmer(90), 10.0, 0.16, pan=-0.3)
-add(whoosh(0.6, up=False), 11.0, 0.3)            # fan out (soft)
-add(whoosh(0.4), 12.72, 0.6)                     # push to logo
-add(hit(44), 13.05 - lead, 0.75)                 # logo hit
-add(click(), 13.55, 0.6)                         # CTA button pop
+add(hit(40), 12.85 - lead, 0.6); add(snap(), 12.85 - lead, 0.25)
+add(click(), 14.8, 0.5); add(click(), 15.4, 0.5)
+add(click(), 17.4, 0.9); add(whoosh(0.35), 17.55, 0.35)
+for c in (22.7, 24.15, 25.7, 27.25, 28.35): add(whoosh(0.35, up=False), c - 0.2, 0.18)
+add(click(), 24.35, 0.4)
+add(click(), 29.4, 0.9)
+add(note(mtof(93), 0.6, 'bell'), 29.5, 0.25); add(note(mtof(100), 0.6, 'bell'), 29.58, 0.2)
+add(whoosh(0.4), 30.05, 0.55)
+add(note(mtof(88), 0.5, 'bell'), 30.95, 0.3); add(note(mtof(95), 0.7, 'bell'), 31.05, 0.25)
+add(click(), 32.35, 0.6); add(whoosh(0.4), 32.3, 0.3)
+add(whoosh(0.4), 34.85, 0.6)
+add(shimmer(88), 35.85, 0.16, pan=0.3); add(shimmer(90), 36.55, 0.16, pan=-0.3)
+add(whoosh(0.6, up=False), 37.2, 0.3)
+add(whoosh(0.4), 39.65, 0.6)
+add(hit(44), 40.25 - lead, 0.75)
+add(click(), 41.45, 0.6)
 sfxL, sfxR = L.copy(), R.copy()
 
-# ducking: lower music under big hits
-duck = np.ones(N)
-for t in (0.42, 4.5, 13.05):
-    i = int(t * SR); n = int(0.5 * SR); duck[i:i + n] = np.minimum(duck[i:i + n], 1 - 0.45 * np.exp(-np.arange(n) / (0.18 * SR)))
-fade = np.ones(N); fs = int(13.9 * SR); fade[fs:] = np.linspace(1, 0, N - fs) ** 1.5
-outL = (musL * duck * 0.8 + sfxL) * fade
-outR = (musR * duck * 0.8 + sfxR) * fade
+import subprocess
+VO = [(1, 0.3), (2, 3.9), (3, 7.6), (4, 14.3), (5, 18.3), (6, 28.6), (7, 35.3), (8, 40.4)]
+voL = np.zeros(N)
+for i, t0 in VO:
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'vo/vo{i}.mp3', '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'], capture_output=True).stdout
+    v = np.frombuffer(raw, np.int16).astype(float) / 32768
+    j = int(t0 * SR); v = v[: N - j]; voL[j:j + len(v)] += v
+# smooth envelope of the voice -> duck the music bed under it
+envv = np.abs(voL); k = int(0.25 * SR)
+envv = np.convolve(envv, np.ones(k) / k, mode='same')
+envv = np.clip(envv / (envv.max() * 0.25), 0, 1)
+duck = 1 - 0.62 * envv
+fade = np.ones(N); fs = int(44.6 * SR); fade[fs:] = np.linspace(1, 0, N - fs) ** 1.5
+vo_gain = 1.0 / max(1e-6, np.abs(voL).max()) * 0.95
+outL = (musL * duck * 0.7 + sfxL * (1 - 0.35 * envv)) * fade * 0.55 + voL * vo_gain
+outR = (musR * duck * 0.7 + sfxR * (1 - 0.35 * envv)) * fade * 0.55 + voL * vo_gain
 pk = max(np.abs(outL).max(), np.abs(outR).max())
 outL, outR = outL / pk * 0.89, outR / pk * 0.89
 data = (np.stack([outL, outR], 1) * 32767).astype(np.int16)
