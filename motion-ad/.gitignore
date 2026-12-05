@@ -1,0 +1,4 @@
+node_modules/
+frames/
+*.tmp.mp4
+renders/_v/
