@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sole sneaker store</title>
+<meta name="claude:search" content="Sole is a single-screen sneaker shop where you browse six original sneaker models, turn each one through side, front, back and top views, zoom into material details and view it fullscreen. You pick a colour and size, add pairs to a bag, save favourites and filter the collection by category, price, colour and size. It has a minimal bento layout in warm greys and white with large cut-out product photos, like a premium brand's product page.">
+<meta name="description" content="Sole: premium sneakers, presented product first.">
+<meta name="theme-color" content="#F2F2F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="assets/shoes/aero/sage/side.webp" fetchpriority="high">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.6-4.5-7.6-10.2A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.6 10c0 5.7-7.6 10.2-7.6 10.2Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.4 8.6h13.2l-1 11.4H6.4Z"/><path d="M9 8.6V7.2a3 3 0 0 1 6 0v1.4"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4.5 9V4.5H9M19.5 9V4.5H15M4.5 15v4.5H9M19.5 15v4.5H15"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24"><path d="M9 4.5V9H4.5M15 4.5V9h4.5M9 19.5V15H4.5M15 19.5V15h4.5"/></symbol>
+  <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.4v5.2M8.4 11h5.2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7.5h9m4 0h3M4 16.5h3m4 0h9"/><circle cx="15" cy="7.5" r="2"/><circle cx="9" cy="16.5" r="2"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3.8 12a8.2 8.2 0 0 1 14.6-5.1M20.2 12a8.2 8.2 0 0 1-14.6 5.1"/><path d="M18.8 3.2v3.9h-3.9M5.2 20.8v-3.9h3.9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6.5v11M6.5 12h11"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6.5 12h11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4.2 4.2 8.8-9.2"/></symbol>
+  <symbol id="i-star" viewBox="0 0 20 20"><path d="m10 1.6 2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.5l-5.1 2.8L6 11.6 1.7 7.6l5.8-.7Z"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="nav">
+    <a class="logo" href="#aero" aria-label="Sole, home">
+      <svg viewBox="0 0 30 16" aria-hidden="true"><rect x="1" y="3" width="28" height="10" rx="5"/></svg>
+      <span>Sole</span>
+    </a>
+    <div class="search" role="search">
+      <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="q" type="search" placeholder="Search sneakers" autocomplete="off" spellcheck="false"
+        role="combobox" aria-label="Search sneakers" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+      <kbd aria-hidden="true">/</kbd>
+      <ul id="results" class="results" role="listbox" aria-label="Search results" hidden></ul>
+    </div>
+    <button class="icon-btn" id="favsBtn" type="button" aria-label="Favourites">
+      <svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>
+      <span class="count" id="favCount" hidden>0</span>
+    </button>
+    <button class="icon-btn" id="bagBtn" type="button" aria-label="Bag">
+      <svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>
+      <span class="count" id="bagCount" hidden>0</span>
+    </button>
+  </header>
+
+  <main class="bento">
+    <section class="tile info" aria-labelledby="pName">
+      <div class="info-body" id="infoBody">
+        <p class="meta"><span id="pCat">Running</span><span class="tag" id="pTag">New</span></p>
+        <h1 id="pName" tabindex="-1">Aero</h1>
+        <p class="sub" id="pSub">Knit runner</p>
+        <div class="price-row">
+          <p class="price" id="pPrice">$160</p>
+          <button class="rating" id="ratingBtn" type="button" aria-haspopup="dialog">
+            <span class="stars" id="pStars" aria-hidden="true"></span>
+            <span id="pRating">4.8</span><span class="muted" id="pCount">214 reviews</span>
+          </button>
+        </div>
+        <p class="desc" id="pDesc"></p>
+
+        <fieldset class="group">
+          <legend><span>Colour</span><span class="value" id="colorName">Sage</span></legend>
+          <div class="swatches" id="colors"></div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span>Size</span><span class="value">US men's</span><button class="link" type="button" id="guideBtn" popovertarget="guide">Size guide</button></legend>
+          <div class="sizes" id="sizes"></div>
+          <p class="size-msg" id="sizeMsg" aria-live="polite"></p>
+        </fieldset>
+
+        <div class="actions">
+          <button class="btn primary" id="addBtn" type="button"><span id="addLabel">Add to bag</span><span class="btn-price" id="addPrice">$160</span></button>
+          <button class="icon-btn fav" id="favToggle" type="button" aria-pressed="false" aria-label="Save to favourites">
+            <svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>
+          </button>
+        </div>
+
+        <div class="more">
+          <details name="more">
+            <summary>Details and specs<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p class="desc-more" id="pDesc2"></p>
+            <dl class="specs" id="specs"></dl>
+          </details>
+          <details name="more">
+            <summary>Delivery and returns<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p class="small">Free delivery on orders over $150, otherwise $8. Free returns within 30 days on unworn pairs.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="tile viewer" id="viewer" aria-label="Product viewer">
+      <div class="stage" id="stage" tabindex="0" aria-label="Product image. Drag or use the arrow keys to turn the shoe." aria-describedby="vLabel">
+        <img class="shoe" id="shoe" src="assets/shoes/aero/sage/side.webp" width="1394" height="653" alt="Aero in Sage, side view" draggable="false" fetchpriority="high" decoding="async">
+        <div class="hotspots" id="hotspots"></div>
+        <div class="lens" id="lens" hidden></div>
+      </div>
+      <div class="v-top">
+        <p class="v-label" id="vLabel"><span id="vName">Aero</span><span class="muted" id="vMeta">Sage · Side</span></p>
+        <div class="v-tools">
+          <button class="icon-btn glass" id="macroBtn" type="button" aria-pressed="false" aria-label="Macro details" title="Macro details (M)">
+            <svg class="ico" aria-hidden="true"><use href="#i-loupe"/></svg>
+          </button>
+          <button class="icon-btn glass" id="fsBtn" type="button" aria-pressed="false" aria-label="Fullscreen" title="Fullscreen (F)">
+            <svg class="ico" aria-hidden="true"><use href="#i-expand" id="fsIcon"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="v-bottom">
+        <p class="hint" id="hint"><svg class="ico" aria-hidden="true"><use href="#i-rotate"/></svg><span id="hintText">Drag to turn</span></p>
+        <div class="angles" id="angles" role="radiogroup" aria-label="Viewing angle"></div>
+        <div class="detail" id="detail" hidden>
+          <p><strong id="dTitle"></strong><span id="dText"></span></p>
+          <button class="icon-btn sm" id="dClose" type="button" aria-label="Close detail"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tile rail" aria-label="Collection">
+      <div class="rail-head">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Categories"></div>
+        <div class="rail-tools">
+          <p class="muted" id="resultCount" aria-live="polite">6 models</p>
+          <button class="pill" id="filterBtn" type="button" popovertarget="filters">
+            <svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg>Filter<span class="badge" id="filterBadge" hidden></span>
+          </button>
+          <button class="icon-btn sm" id="prevBtn" type="button" aria-label="Scroll models back"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button class="icon-btn sm" id="nextBtn" type="button" aria-label="Scroll models forward"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <ul class="track" id="track" role="tabpanel" aria-labelledby="tab-All" tabindex="-1"></ul>
+      <div class="empty" id="empty" hidden>
+        <p>No models match these filters.</p>
+        <button class="pill" type="button" id="emptyReset">Reset filters</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="filters" id="filters" popover aria-labelledby="fTitle">
+  <form id="filterForm">
+    <header class="sheet-head">
+      <h2 id="fTitle">Filter</h2>
+      <button class="icon-btn sm" type="button" popovertarget="filters" popovertargetaction="hide" aria-label="Close filters"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <fieldset class="f-group">
+      <legend>Sort by</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="sort" value="featured" checked><span>Featured</span></label>
+        <label class="chip"><input type="radio" name="sort" value="low"><span>Price, low to high</span></label>
+        <label class="chip"><input type="radio" name="sort" value="high"><span>Price, high to low</span></label>
+        <label class="chip"><input type="radio" name="sort" value="rating"><span>Top rated</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="f-group">
+      <legend>Price <output id="priceOut" for="maxPrice">Any price</output></legend>
+      <input type="range" id="maxPrice" name="maxPrice" min="120" max="200" step="10" value="200">
+    </fieldset>
+    <fieldset class="f-group">
+      <legend>Colour</legend>
+      <div class="chips" id="familyChips"></div>
+    </fieldset>
+    <fieldset class="f-group">
+      <legend>In stock in size</legend>
+      <div class="chips" id="sizeChips"></div>
+    </fieldset>
+    <footer class="f-foot">
+      <button class="btn ghost" type="reset" id="filterReset">Reset</button>
+      <button class="btn primary" type="button" id="filterApply" popovertarget="filters" popovertargetaction="hide">Show 6 models</button>
+    </footer>
+  </form>
+</dialog>
+
+<div class="guide" id="guide" popover>
+  <p class="guide-title">Size guide</p>
+  <table>
+    <thead><tr><th>US</th><th>EU</th><th>UK</th><th>cm</th></tr></thead>
+    <tbody id="guideRows"></tbody>
+  </table>
+  <p class="small muted">Between sizes? Go up for knit models, down for Form.</p>
+</div>
+
+<dialog class="sheet" id="bag" closedby="any" aria-labelledby="bagTitle">
+  <header class="sheet-head">
+    <h1 id="bagTitle">Bag</h1>
+    <form method="dialog"><button class="icon-btn sm" aria-label="Close bag"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  </header>
+  <ul class="lines" id="bagLines"></ul>
+  <div class="sheet-empty" id="bagEmpty" hidden>
+    <p>Your bag is empty.</p>
+    <form method="dialog"><button class="btn primary">Keep shopping</button></form>
+  </div>
+  <footer class="sheet-foot" id="bagFoot">
+    <dl class="totals">
+      <div><dt>Subtotal</dt><dd id="subtotal">$0</dd></div>
+      <div><dt>Delivery</dt><dd id="shipping">Free</dd></div>
+      <div class="total"><dt>Total</dt><dd id="total">$0</dd></div>
+    </dl>
+    <p class="small muted" id="shipNote"></p>
+    <button class="btn primary wide" type="button" id="checkoutBtn">Checkout</button>
+    <p class="small notice" id="checkoutMsg" role="status"></p>
+  </footer>
+</dialog>
+
+<dialog class="sheet" id="favs" closedby="any" aria-labelledby="favTitle">
+  <header class="sheet-head">
+    <h1 id="favTitle">Favourites</h1>
+    <form method="dialog"><button class="icon-btn sm" aria-label="Close favourites"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  </header>
+  <ul class="lines" id="favLines"></ul>
+  <div class="sheet-empty" id="favEmpty" hidden>
+    <p>Tap the heart on any pair to keep it here.</p>
+    <form method="dialog"><button class="btn primary">Browse sneakers</button></form>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="reviews" closedby="any" aria-labelledby="revTitle">
+  <header class="sheet-head">
+    <h1 id="revTitle">Reviews</h1>
+    <form method="dialog"><button class="icon-btn sm" aria-label="Close reviews"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+  </header>
+  <div class="rev-body">
+    <div class="rev-summary">
+      <p class="rev-score"><span id="revAvg">4.8</span><span class="stars lg" id="revStars" aria-hidden="true"></span><span class="muted" id="revCount">214 reviews</span></p>
+      <ul class="bars" id="revBars"></ul>
+      <div class="fit">
+        <p class="small"><span>Fit</span><span class="muted" id="fitText">True to size</span></p>
+        <div class="fit-track" aria-hidden="true"><span id="fitDot"></span></div>
+        <p class="fit-scale muted" aria-hidden="true"><span>Runs small</span><span>True to size</span><span>Runs large</span></p>
+      </div>
+    </div>
+    <div class="rev-tools">
+      <label for="revSort" class="small muted">Sort</label>
+      <select id="revSort">
+        <option value="recent">Most recent</option>
+        <option value="high">Highest rated</option>
+        <option value="low">Lowest rated</option>
+      </select>
+    </div>
+    <ul class="rev-list" id="revList"></ul>
+    <p class="small muted">Sample reviews for this concept store.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button type="button" class="link" id="toastAction" hidden>View bag</button></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
