@@ -196,7 +196,7 @@ export function BagSheet() {
               })}
             </AnimatePresence>
           </ul>
-          <p className="mt-4 px-2 text-[12px] text-muted">Tienda de muestra: los productos, precios y reseñas son ilustrativos.</p>
+          <p className="mt-4 px-2 text-[13px] text-muted">Tienda de muestra: los productos, precios y reseñas son ilustrativos.</p>
         </>
       )}
     </SideSheet>
@@ -316,7 +316,7 @@ export function ReviewsSheet() {
               animate={{ left: `${p.fit * 100}%` }}
             />
           </div>
-          <div className="mt-1.5 flex justify-between text-[12px] text-muted">
+          <div className="mt-1.5 flex justify-between text-[13px] text-muted">
             <span>Pequeña</span>
             <span>Exacta</span>
             <span>Grande</span>
@@ -339,17 +339,17 @@ export function ReviewsSheet() {
           <li key={r.name + r.date} className="rounded-[22px] bg-surface p-4">
             <div className="flex items-center justify-between gap-2">
               <Stars rating={r.rating} />
-              <span className="text-[12px] text-muted">{fmt.format(new Date(r.date + "T12:00:00"))}</span>
+              <span className="text-[13px] text-muted">{fmt.format(new Date(r.date + "T12:00:00"))}</span>
             </div>
             <p className="mt-2 text-[15px] font-extrabold">{r.title}</p>
             <p className="mt-0.5 text-[14px] leading-relaxed text-ink-2">{r.text}</p>
-            <p className="mt-2 text-[12px] text-muted">
+            <p className="mt-2 text-[13px] text-muted">
               {r.name} · Compró talla {r.size}
             </p>
           </li>
         ))}
       </ul>
-      <p className="mt-4 px-2 text-[12px] text-muted">Reseñas de muestra.</p>
+      <p className="mt-4 px-2 text-[13px] text-muted">Reseñas de muestra.</p>
     </SideSheet>
   );
 }

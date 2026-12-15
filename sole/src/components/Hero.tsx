@@ -136,7 +136,7 @@ function SlideView({
       >
         <p
           className={cn(
-            "mb-3 inline-flex rounded-full px-3 py-1 text-[12px] font-extrabold tracking-[0.08em] uppercase",
+            "mb-3 inline-flex rounded-full px-3 py-1 text-[13px] font-extrabold tracking-[0.08em] uppercase",
             dark ? "bg-white/15" : "bg-ink/[0.06]",
           )}
         >

@@ -467,7 +467,7 @@ function Info({ p, cid, onColor, imgRef }: { p: Product; cid: string; onColor: (
   return (
     <div className="flex flex-col gap-5 p-5 sm:p-6">
       <div>
-        <div className="flex flex-wrap items-center gap-2 text-[12px] font-extrabold tracking-[0.06em] uppercase">
+        <div className="flex flex-wrap items-center gap-2 text-[13px] font-extrabold tracking-[0.06em] uppercase">
           <span className="text-muted">
             {cat.label} · {GENDER_LABEL[p.gender]}
           </span>

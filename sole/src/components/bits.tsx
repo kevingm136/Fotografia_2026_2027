@@ -57,7 +57,7 @@ export function CountBadge({ n, pulse }: { n: number; pulse?: number }) {
           animate={{ scale: [1.35, 1], opacity: 1 }}
           exit={{ scale: 0.4, opacity: 0 }}
           transition={{ duration: 0.35, ease: [0.22, 0.8, 0.2, 1] }}
-          className="tnum absolute -top-0.5 -right-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-ink px-1 text-[11px] leading-none font-extrabold text-canvas"
+          className="tnum absolute -top-0.5 -right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1 text-[13px] leading-none font-extrabold text-canvas"
           aria-hidden="true"
         >
           {n}

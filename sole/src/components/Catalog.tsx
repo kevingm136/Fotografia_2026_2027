@@ -49,7 +49,7 @@ function ProductCard({ p, onFamily }: { p: Product; onFamily: FamilyId[] }) {
           idle={false}
           style={{ width: "100%" }}
         />
-        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-white/80 px-3 py-1 text-[12px] font-extrabold text-[#171717] backdrop-blur-md">
+        <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-white/80 px-3 py-1 text-[13px] font-extrabold text-[#171717] backdrop-blur-md">
           {p.tag}
         </span>
       </a>
@@ -165,7 +165,7 @@ function FilterPopover({
         <IconAdjustmentsHorizontal size={19} stroke={1.8} />
         Filtros
         {active > 0 && (
-          <span className="tnum grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1.5 text-[11px] text-canvas">{active}</span>
+          <span className="tnum grid h-5 min-w-5 place-items-center rounded-full bg-ink px-1.5 text-[13px] text-canvas">{active}</span>
         )}
       </button>
       <div
