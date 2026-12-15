@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* El modo oscuro se activa con la clase .dark en <html> (botón de tema), no con el sistema. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Nunito", ui-rounded, "SF Pro Rounded", ui-sans-serif, system-ui, sans-serif;
+
+  /* Paleta Sole */
+  --color-canvas: #f2f2f0;
+  --color-surface: #ffffff;
+  --color-stone: #e5e4df;
+  --color-ink: #171717;
+  --color-ink-2: #3d3d3a;
+  --color-muted: #6b6a66;
+  --color-faint: #a9a8a3;
+  --color-hover: #ebebe8;
+  --color-wa: #1f9d55;
+
+  /* Tokens que usan los componentes de Aceternity (shadcn) */
+  --color-foreground: #171717;
+  --color-background: #f2f2f0;
+  --color-border: #e5e4df;
+  --color-ring: #171717;
+
+  --radius-tile: 28px;
+  --radius-card: 24px;
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+.dark {
+  color-scheme: dark;
+  --color-canvas: #0f0f0e;
+  --color-surface: #1a1a19;
+  --color-stone: #2b2b29;
+  --color-ink: #f2f2f0;
+  --color-ink-2: #d8d7d2;
+  --color-muted: #a3a29d;
+  --color-faint: #6b6a66;
+  --color-hover: #242422;
+  --color-foreground: #f2f2f0;
+  --color-background: #0f0f0e;
+  --color-border: #2b2b29;
+  --color-ring: #f2f2f0;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.45;
+    overflow-x: clip;
+  }
+  ::selection { background: var(--color-ink); color: var(--color-canvas); }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+  button, [role="button"], a { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled) { cursor: pointer; }
+  img { -webkit-user-drag: none; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+/* ---------- Vidrio líquido: solo en la barra, el banner, el dock y los paneles ---------- */
+@utility glass {
+  isolation: isolate;
+  background: color-mix(in oklab, var(--color-surface) 58%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.55),
+    inset 0 0 0 1px rgb(255 255 255 / 0.28),
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 10px 30px -12px rgb(0 0 0 / 0.18);
+}
+@utility glass-dark {
+  isolation: isolate;
+  background: rgb(18 18 17 / 0.34);
+  color: #fff;
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.32),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 16px 40px -18px rgb(0 0 0 / 0.45);
+}
+.dark .glass {
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.1),
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 10px 30px -12px rgb(0 0 0 / 0.6);
+}
+/* Brillo especular que sigue al cursor (lo mueve --gx/--gy desde JS) */
+.glass-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(240px circle at var(--gx, 30%) var(--gy, 0%), rgb(255 255 255 / 0.28), transparent 60%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.glass-shine:hover::after { opacity: 1; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: color-mix(in oklab, var(--color-surface) 94%, transparent); }
+  .glass-dark { background: rgb(18 18 17 / 0.78); }
+}
+
+/* ---------- Paneles (dialog) que entran y salen de la capa superior ---------- */
+dialog.panel {
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  overflow: visible;
+  opacity: 0;
+  transform: var(--panel-from, translateY(16px) scale(0.985));
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.32s;
+  transition-timing-function: var(--ease-out-soft);
+  transition-behavior: allow-discrete;
+}
+dialog.panel:is([open]):where(:not([data-closing])) {
+  opacity: 1;
+  transform: none;
+  @starting-style {
+    opacity: 0;
+    transform: var(--panel-from, translateY(16px) scale(0.985));
+  }
+}
+dialog.panel::backdrop {
+  background: rgb(10 10 10 / 0);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.32s;
+  transition-behavior: allow-discrete;
+}
+dialog.panel:is([open]):where(:not([data-closing]))::backdrop {
+  background: rgb(10 10 10 / 0.28);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  @starting-style {
+    background: rgb(10 10 10 / 0);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
+}
+dialog.sheet-right { --panel-from: translateX(40px); }
+@media (prefers-reduced-motion: reduce) {
+  dialog.panel, dialog.panel::backdrop { transition-duration: 0.01s; }
+  dialog.panel { --panel-from: none; }
+}
+
+/* ---------- Revelado al hacer scroll (mejora progresiva) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal {
+      animation: reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Visor del producto ---------- */
+.stage-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 24px 22px rgb(0 0 0 / 0.12));
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dark .stage-img { filter: drop-shadow(0 24px 22px rgb(0 0 0 / 0.5)); }
+.zooming .stage-img { transition: transform 0.42s var(--ease-out-soft); }
+.lens {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  margin: -100px 0 0 -100px;
+  border-radius: 999px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 18px 40px -12px rgb(0 0 0 / 0.3), inset 0 0 0 4px rgb(255 255 255 / 0.9);
+}
+.hotspot-dot::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 1.5px solid currentColor;
+  opacity: 0.5;
+  animation: ping 1.8s var(--ease-out-soft) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-dot::before { animation: none; }
+}
+@keyframes ping {
+  from { transform: scale(0.6); opacity: 0.7; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+
+/* Sacudida cuando falta elegir la talla */
+.shake { animation: shake 0.42s var(--ease-out-soft); }
+@keyframes shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shake { animation: none; }
+}
+
+/* Estrellas */
+.stars { position: relative; display: inline-block; line-height: 0; }
+.stars .on { position: absolute; inset: 0 auto 0 0; overflow: hidden; color: var(--color-ink); }
+.stars svg { width: 76px; height: 14px; }
+
+/* Barra horizontal sin scrollbar visible */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Progreso del anuncio activo */
+@keyframes hero-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* Filtros: junto a su botón donde existe el posicionamiento por ancla */
+.filters-pop {
+  border: 0;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+}
+@supports (position-area: bottom) {
+  .filters-pop {
+    position-anchor: --filtros;
+    position-area: bottom span-left;
+    position-try-fallbacks: flip-block, bottom span-right;
+    inset: auto;
+    margin: 10px 0;
+  }
+}
