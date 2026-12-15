@@ -69,11 +69,11 @@ function Search({ onOpen }: { onOpen: (open: boolean) => void }) {
       }}
     >
       <GooeyInput
-        placeholder="Buscar..."
+        placeholder={narrow ? "Buscar" : "Buscar..."}
         value={value}
         onValueChange={setValue}
         onOpenChange={onOpen}
-        collapsedWidth={narrow ? 104 : 124}
+        collapsedWidth={narrow ? 120 : 124}
         expandedWidth={narrow ? 150 : 232}
         expandedOffset={narrow ? 46 : 50}
         classNames={{ trigger: "font-bold", input: "font-semibold" }}
@@ -89,6 +89,7 @@ function Search({ onOpen }: { onOpen: (open: boolean) => void }) {
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.18 }}
             className="glass fixed inset-x-0 top-[76px] z-50 rounded-[24px] p-2 sm:absolute sm:inset-x-auto sm:top-[calc(100%+12px)] sm:right-0 sm:w-[380px]"
+            style={{ background: "color-mix(in oklab, var(--color-surface) 88%, transparent)" }}
             onPointerDown={(e) => e.preventDefault()}
           >
             {results.length === 0 ? (

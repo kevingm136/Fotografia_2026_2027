@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { IconAdjustmentsHorizontal, IconHeart, IconHeartFilled, IconStarFilled, IconX } from "@tabler/icons-react";
-import HoloCard from "@/components/HoloCard/HoloCard";
+import HoloCard, { type HoloPreset } from "@/components/HoloCard/HoloCard";
 import { CATEGORIES, FAMILIES, GENDERS, GENDER_LABEL, PRODUCTS, SIZES, type CategoryId, type FamilyId, type Product } from "@/data";
 import { money, plural, src } from "@/lib/format";
 import { setState, toast, toggleFav, useStore, type GenderFilter } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
-const PRESET: Record<CategoryId, string> = { running: "bursts", urbano: "rainbow", clasicos: "gold", trail: "shards" };
+const PRESET: Record<CategoryId, HoloPreset> = { running: "bursts", urbano: "rainbow", clasicos: "gold", trail: "shards" };
 const ALL_SIZES = [...new Set(Object.values(SIZES).flat())].sort((a, b) => a - b);
 const PRICE_MIN = 240000;
 const PRICE_MAX = 580000;

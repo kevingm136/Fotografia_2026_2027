@@ -117,6 +117,7 @@
 }
 
 /* ---------- Paneles (dialog) que entran y salen de la capa superior ---------- */
+@layer components {
 dialog.panel {
   max-width: none;
   max-height: none;
@@ -163,6 +164,7 @@ dialog.sheet-right { --panel-from: translateX(40px); }
 @media (prefers-reduced-motion: reduce) {
   dialog.panel, dialog.panel::backdrop { transition-duration: 0.01s; }
   dialog.panel { --panel-from: none; }
+}
 }
 
 /* ---------- Revelado al hacer scroll (mejora progresiva) ---------- */
@@ -246,6 +248,7 @@ dialog.sheet-right { --panel-from: translateX(40px); }
 }
 
 /* Filtros: junto a su botón donde existe el posicionamiento por ancla */
+@layer components {
 .filters-pop {
   border: 0;
   max-height: calc(100dvh - 24px);
@@ -259,4 +262,5 @@ dialog.sheet-right { --panel-from: translateX(40px); }
     inset: auto;
     margin: 10px 0;
   }
+}
 }

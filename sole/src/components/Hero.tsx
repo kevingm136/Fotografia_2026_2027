@@ -5,7 +5,6 @@ import {
   useMotionValue,
   useSpring,
   useTransform,
-  type AnimationPlaybackControls,
   type MotionValue,
 } from "motion/react";
 import { IconArrowRight, IconChevronLeft, IconChevronRight, IconPlayerPauseFilled, IconPlayerPlayFilled } from "@tabler/icons-react";
@@ -143,16 +142,16 @@ function SlideView({
         >
           {slide.kicker}
         </p>
-        <h2 className="text-[32px] leading-[1.02] font-black tracking-[-0.035em] text-balance sm:text-[44px] lg:text-[52px]">
+        <h2 className="text-[30px] leading-[1.02] font-black tracking-[-0.035em] text-balance sm:text-[44px] lg:text-[52px]">
           {slide.title}
         </h2>
-        <p className={cn("mt-3 text-[15px] leading-snug text-pretty sm:text-[16px]", dark ? "text-white/80" : "text-ink-2")}>
+        <p className={cn("mt-3 hidden text-[15px] leading-snug text-pretty sm:block sm:text-[16px]", dark ? "text-white/80" : "text-ink-2")}>
           {slide.text}
         </p>
         <a
           href={slide.href}
           className={cn(
-            "group mt-5 inline-flex h-12 items-center gap-2 rounded-full pr-2 pl-6 text-[15px] font-extrabold transition-transform active:scale-[0.97]",
+            "group mt-4 inline-flex h-12 sm:mt-5 items-center gap-2 rounded-full pr-2 pl-6 text-[15px] font-extrabold transition-transform active:scale-[0.97]",
             dark ? "bg-white text-[#171717]" : "bg-ink text-canvas",
           )}
         >
@@ -178,7 +177,7 @@ export function Hero() {
   const width = useRef(0);
   const x = useMotionValue(0);
   const phys = useRef(1);
-  const ctrl = useRef<AnimationPlaybackControls | null>(null);
+  const ctrl = useRef<ReturnType<typeof animate> | null>(null);
   const startP = useRef(1);
   const dragged = useRef(false);
   const [index, setIndex] = useState(0);
@@ -364,7 +363,7 @@ export function Hero() {
               </button>
             ))}
           </div>
-          <div className="pointer-events-auto flex gap-2">
+          <div className="pointer-events-auto hidden gap-2 sm:flex">
             <button
               type="button"
               onClick={() => step(-1)}

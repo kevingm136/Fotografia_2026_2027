@@ -36,12 +36,13 @@ interface Props {
   onClose: () => void;
   label: string;
   className?: string;
+  style?: React.CSSProperties;
   children: ReactNode;
   /** Mantener el contenido montado aunque el panel esté cerrado */
   keepMounted?: boolean;
 }
 
-export function Panel({ open, onClose, label, className, children, keepMounted }: Props) {
+export function Panel({ open, onClose, label, className, style, children, keepMounted }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -94,6 +95,7 @@ export function Panel({ open, onClose, label, className, children, keepMounted }
     <dialog
       ref={ref}
       className={cn("panel", className)}
+      style={style}
       aria-label={label}
       {...({ closedby: "any" } as Record<string, string>)}
     >
