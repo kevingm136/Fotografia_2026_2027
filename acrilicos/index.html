@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KM Acrílicos</title>
-<meta name="claude:search" content="Página de venta de acrílicos personalizados con foto y código de Spotify que se escanea para reproducir una canción, y acrílicos con QR de marca para negocios. Visor 3D que se gira con el dedo para elegir diseño (canción, foto, negocio o QR de marca), tamaño 10x15, 15x20 o 20x30 y base doblada o de madera; se sube una foto y se acomoda arrastrándola, con precio en vivo y cotización por WhatsApp. Video anuncio con voz, video del escaneo, fotos de referencia de tamaños, carrusel de trabajos reales, sesión de fotos profesional más acrílico con calculadora de precio, y oferta de diseño de páginas web. Estilo oscuro con naranja y azul cobalto, zonas claras con textura de papel. Landing page, tienda, catálogo de regalos.">
+<meta name="claude:search" content="Página de venta de acrílicos personalizados con foto y código de Spotify que se escanea para reproducir una canción, y acrílicos con QR de marca para negocios. Visor 3D que se gira con el dedo para elegir diseño (canción, foto, negocio o QR de marca), tamaño 10x15, 15x20 o 20x30 y base doblada o de madera; se sube una foto y se acomoda arrastrándola, con precio en vivo y cotización por WhatsApp. Video anuncio con voz, video del escaneo, fotos de trabajos reales por tamaño, carrusel de trabajos reales, sesión de fotos profesional más acrílico con calculadora de precio, y oferta de diseño de páginas web. Estilo oscuro con naranja y azul cobalto, zonas claras con textura de papel. Landing page, tienda, catálogo de regalos.">
 <meta name="description" content="Acrílicos personalizados con tu foto y el código de Spotify de tu canción. 10x15, 15x20 y 20x30, base doblada o de madera. Cotiza por WhatsApp.">
 <link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
@@ -469,10 +469,9 @@ footer{padding:34px max(5vw,16px);display:flex;justify-content:space-between;gap
 <!-- PRECIOS -->
 <section class="band prices tex" id="precios">
  <div class="wrap">
-  <div class="head rv"><h2>Precios por tamaño y base</h2><p class="lead">Mismo precio para diseño de canción, foto, negocio o QR de marca. Las fotos son de referencia para que imagines cada tamaño en un espacio real.</p></div>
+  <div class="head rv"><h2>Precios por tamaño y base</h2><p class="lead">Mismo precio para diseño de canción, foto, negocio o QR de marca. Cada foto es un acrílico real que hicimos en ese tamaño.</p></div>
   <div class="pgrid" id="pgrid"></div>
   <p class="note rv"><b>+$3.000</b>Pasar de base doblada a base de madera cuesta lo mismo en cualquier tamaño.</p>
-  <p class="credit">Fotos de referencia de tamaño (no son productos KM): <a href="https://unsplash.com/photos/person-hand-holding-photo-frame-3_Xwxya43hE" target="_blank" rel="noopener">pine watt</a>, <a href="https://unsplash.com/photos/a-picture-frame-sitting-on-a-table-next-to-a-potted-plant-Qj5vwUj2rK0" target="_blank" rel="noopener">Rado Rafidinjatovo</a> y <a href="https://unsplash.com/photos/a-picture-frame-sitting-on-top-of-a-wooden-cabinet-next-to-a-potted-plant-9Q3Zt8eFgCE" target="_blank" rel="noopener">Andreas Haslinger</a> en Unsplash.</p>
  </div>
 </section>
 
@@ -650,10 +649,10 @@ if(RM)vH.removeAttribute('autoplay'),vH.pause();
 const vS=$('vScan');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!vS.src){vS.src=vS.dataset.src}if(!RM)vS.play().catch(()=>{})}else vS.pause()}),{threshold:.35});io.observe(vS);
 
 /* ---- precios con fotos de referencia ---- */
-const REF={'10x15':['ref-10x15.jpg','50% 50%','un marco pequeño en la mano'],'15x20':['ref-15x20.jpg','50% 72%','un marco mediano sobre una mesa'],'20x30':['ref-20x30.jpg','74% 28%','un cuadro grande sobre un mueble']};
+const REF={'10x15':['trabajos/reposteria-madera.jpg','50% 55%','letreros de Instagram y pagos'],'15x20':['trabajos/spotify-frente.jpg','50% 50%','placa con canción y código de Spotify'],'20x30':['trabajos/stranger-things.jpg','50% 50%','póster de Stranger Things']};
 $('pgrid').innerHTML=['20x30','15x20','10x15'].map(k=>{const rec=k==='15x20';
  return`<article class="pc rv ${rec?'rec':''}">${rec?'<span class="badge">Recomendado para regalo</span>':''}<div class="top"><h3>${k.replace('x',' × ')}</h3><small>cm</small></div>
- <figure class="ref"><img src="assets/img/${REF[k][0]}" style="object-position:${REF[k][1]}" alt="Foto de referencia: ${REF[k][2]}, de tamaño parecido a ${k} cm" loading="lazy"><figcaption><span>Foto de referencia</span><b>${k} cm</b></figcaption></figure>
+ <figure class="ref"><img src="assets/img/${REF[k][0]}" style="object-position:${REF[k][1]}" alt="Trabajo real de ${k} cm: ${REF[k][2]}" loading="lazy"><figcaption><span>Trabajo real</span><b>${k} cm</b></figcaption></figure>
  <div class="rows">${['doblada','madera'].map(b=>`<div class="row ${b==='madera'?'w':''}"><span>Base ${b==='madera'?'de madera':'doblada'}</span><span class="tr"><i style="width:${PRICE[b][k]/52900*100}%"></i></span><strong>${fmt(PRICE[b][k])}</strong></div>`).join('')}</div>
  <button class="btn ${rec?'b-main':'b-ink'} b-sm mag" type="button" data-pick="${k}">Elegir ${k}<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></article>`}).join('');
 document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{setSize(b.dataset.pick);$('crear').scrollIntoView({behavior:RM?'auto':'smooth'})}));
