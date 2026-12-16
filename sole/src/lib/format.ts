@@ -4,8 +4,12 @@ import type { BagLine } from "./store";
 const cop = new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 });
 export const money = (n: number) => cop.format(n);
 
+/** Resolves an asset path; the single-file build embeds images in window.__SOLE_IMG. */
+export const asset = (path: string): string =>
+  (globalThis as { __SOLE_IMG?: Record<string, string> }).__SOLE_IMG?.[path] ?? path;
+
 export const src = (pid: string, cid: string, view: View | "card", size?: "sm" | "xs") =>
-  `assets/shoes/${pid}/${cid}/${view}${size ? "-" + size : ""}.webp`;
+  asset(`assets/shoes/${pid}/${cid}/${view}${size ? "-" + size : ""}.webp`);
 
 export const viewLabel = (v: View) => VIEWS.find((x) => x.id === v)!.label;
 

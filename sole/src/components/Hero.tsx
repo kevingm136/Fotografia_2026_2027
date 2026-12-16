@@ -9,7 +9,7 @@ import {
 } from "motion/react";
 import { IconArrowRight, IconChevronLeft, IconChevronRight, IconPlayerPauseFilled, IconPlayerPlayFilled } from "@tabler/icons-react";
 import { SLIDES, byId, type Slide } from "@/data";
-import { reduced, src } from "@/lib/format";
+import { asset, reduced, src } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const N = SLIDES.length;
@@ -77,7 +77,7 @@ function SlideView({
       <motion.div className="absolute inset-0" style={{ x: bgX, scale: 1.12 }}>
         <div className="absolute" style={{ left, top, width: fw, height: fh }}>
           <img
-            src={slide.bg}
+            src={asset(slide.bg)}
             alt=""
             width={IW}
             height={IH}
