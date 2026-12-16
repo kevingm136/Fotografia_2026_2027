@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KM Acrílicos</title>
+<meta name="claude:search" content="Página de venta de acrílicos personalizados con foto y código de Spotify que se escanea para reproducir una canción. Tiene un visor 3D que se gira con el dedo para elegir diseño, tamaño 10x15, 15x20 o 20x30 y base doblada o de madera, con precio en vivo y cotización por WhatsApp. Estilo oscuro con naranja y azul cobalto, tipografía gruesa, video motion graphic del escaneo, galería de trabajos reales y preguntas frecuentes. Landing page, tienda, catálogo de regalos.">
+<meta name="description" content="Acrílicos personalizados con tu foto y el código de Spotify de tu canción. 10x15, 15x20 y 20x30, base doblada o de madera. Cotiza por WhatsApp.">
+<link rel="preload" href="assets/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Unbounded";src:url(assets/fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/fonts/manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;
+ --ink:#0e0d15;--ink2:#16152a;--card:#1b1a2e;--cob:#2b3ff0;--cob2:#1d2bb8;--tang:#ea6113;--or:#f88f22;--sun:#fbb931;--cream:#ffe3b3;--paper:#f7f0e9;
+ --mute:rgba(255,255,255,.74);--line:rgba(255,255,255,.14);--ease:cubic-bezier(.22,1,.36,1);
+ --fd:"Unbounded","Arial Black",system-ui,sans-serif;--fb:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --grad:linear-gradient(105deg,var(--tang),var(--or) 45%,var(--sun))}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.6 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video,canvas{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fd);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4.2vw,52px)}
+h3{font-size:clamp(19px,1.8vw,23px);letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));position:relative}
+.wrap{max-width:1240px;margin-inline:auto}
+.lead{font-size:clamp(16px,1.35vw,18.5px);color:var(--mute);max-width:60ch}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:12px}
+
+/* ---------- liquid glass (solo nav, chips y botón flotante) ---------- */
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.1));
+ border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 22px rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.28);
+ -webkit-backdrop-filter:blur(20px) saturate(185%);backdrop-filter:blur(20px) saturate(185%);isolation:isolate;overflow:hidden}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+ background:radial-gradient(180px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.28),transparent 70%);opacity:.9;transition:opacity .3s}
+
+/* ---------- promo / publicidad ---------- */
+.promo{background:var(--grad);color:var(--ink);overflow:hidden;font-weight:800;font-size:15px;white-space:nowrap;position:relative;z-index:3}
+.track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.track span{display:inline-flex;align-items:center;gap:18px;padding:11px 9px}
+.track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.55}
+.promo:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:10px;z-index:20;padding-inline:max(3vw,12px);margin-top:12px}
+.nav .bar{background:linear-gradient(135deg,rgba(40,38,62,.72),rgba(14,13,21,.5) 55%,rgba(40,38,62,.66));max-width:1240px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 17px var(--fd);letter-spacing:-.01em;margin-right:auto}
+.logo i{width:34px;height:34px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:var(--ink);font:800 13px var(--fd);font-style:normal}
+.nav .links{display:flex;gap:4px}
+.nav .links a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px;color:rgba(255,255,255,.86);transition:background .25s}
+.nav .links a:hover{background:rgba(255,255,255,.12)}
+@media(max-width:860px){.nav .links{display:none}}
+
+/* ---------- botones interactivos ---------- */
+.btn{--bx:0px;--by:0px;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:54px;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;
+ font:800 16px var(--fb);text-decoration:none;overflow:hidden;isolation:isolate;transform:translate(var(--bx),var(--by));
+ transition:transform .35s var(--ease),box-shadow .35s var(--ease),gap .35s var(--ease),background .3s}
+.btn svg{width:20px;height:20px;flex:none;transition:transform .35s var(--ease)}
+.btn:hover{gap:20px}
+.btn:hover svg.arw{transform:translateX(3px)}
+.btn:active{transform:translate(var(--bx),var(--by)) scale(.96)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);transform:translateX(-120%);transition:transform .8s var(--ease)}
+.btn:hover::before{transform:translateX(120%)}
+.btn .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rp .65s var(--ease) forwards;pointer-events:none;z-index:-1}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+.b-main{background:var(--grad);color:var(--ink);box-shadow:0 14px 38px rgba(234,97,19,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.b-main:hover{box-shadow:0 22px 50px rgba(234,97,19,.5),inset 0 1px 0 rgba(255,255,255,.5)}
+.b-wa{background:#1fae5b;color:#fff;box-shadow:0 14px 34px rgba(31,174,91,.32)}
+.b-wa:hover{background:#25c46a}
+.b-ghost{background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.b-ghost:hover{background:rgba(255,255,255,.16)}
+.b-ink{background:var(--ink);color:#fff;box-shadow:0 14px 34px rgba(14,13,21,.3)}
+.b-sm{min-height:44px;padding:10px 18px;font-size:15px}
+
+/* ---------- hero publicidad ---------- */
+.hero{overflow:hidden;padding-top:clamp(36px,6vw,80px)}
+.hero::before{content:"";position:absolute;inset:-20% -10% 0;z-index:-1;
+ background:radial-gradient(42% 46% at 88% 18%,rgba(43,63,240,.85),transparent 70%),radial-gradient(40% 42% at 6% 92%,rgba(234,97,19,.75),transparent 72%),radial-gradient(30% 30% at 55% 60%,rgba(251,185,49,.16),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:999px;font-weight:700;font-size:14.5px}
+.tag b{white-space:nowrap;background:var(--grad);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:13px}
+.hero h1{font-size:clamp(40px,6.2vw,80px);margin:22px 0 20px;max-width:12ch}
+.hero h1 .w{display:inline-block;animation:up .9s var(--ease) both}
+@keyframes up{from{transform:translateY(42px) rotate(2deg);opacity:0}}
+.hero .lead{margin-bottom:28px}
+.price-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:28px}
+.price-line strong{font:800 clamp(30px,3.6vw,44px) var(--fd);letter-spacing:-.02em;color:var(--sun)}
+.price-line span{color:var(--mute);font-weight:700}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:30px;color:var(--mute);font-weight:700;font-size:15px}
+.facts span{display:inline-flex;gap:8px;align-items:center}
+.facts span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--sun);transform:rotate(45deg)}
+.reel{position:relative;justify-self:center;width:min(100%,380px);perspective:1200px}
+.reel .card{border-radius:34px;overflow:hidden;background:#000;box-shadow:0 50px 110px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.14);transform:rotateY(var(--ry,-8deg)) rotateX(var(--rx,4deg));transition:transform .5s var(--ease);aspect-ratio:9/16}
+.reel video{width:100%;height:100%;object-fit:cover}
+.sticker{position:absolute;left:-34px;top:12%;width:122px;height:122px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;text-align:center;font:800 13px/1.15 var(--fb);transform:rotate(-12deg);box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:2;animation:bob 4s ease-in-out infinite}
+.sticker strong{display:block;font:800 21px var(--fd);letter-spacing:-.03em}
+@keyframes bob{50%{transform:rotate(-8deg) translateY(-8px)}}
+.reel .sound{position:absolute;right:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;color:#fff;font:800 14px var(--fb);cursor:pointer;min-height:44px}
+.reel .sound svg{width:18px;height:18px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.reel{width:min(86%,340px)}.sticker{left:-18px;width:104px;height:104px}.sticker strong{font-size:18px}}
+
+/* ---------- configurador 3D ---------- */
+.config{background:linear-gradient(180deg,var(--ink),var(--ink2))}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(26px,4vw,44px)}
+.head .lead{max-width:52ch}
+.cfg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:stretch}
+.stage{position:relative;border-radius:32px;overflow:hidden;min-height:560px;
+ background:radial-gradient(60% 55% at 75% 12%,rgba(43,63,240,.55),transparent 70%),radial-gradient(55% 50% at 15% 100%,rgba(234,97,19,.5),transparent 70%),linear-gradient(180deg,#1b1a33,#0f0e1c);box-shadow:inset 0 0 0 1px var(--line)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage .fallback{position:absolute;inset:0;display:none;place-items:center;padding:30px}
+.stage .fallback img{max-height:100%;border-radius:20px;object-fit:contain}
+.chipP{position:absolute;top:16px;right:16px;padding:12px 18px;border-radius:22px;z-index:2;text-align:right}
+.chipP small{display:block;font-weight:700;font-size:13px;color:rgba(255,255,255,.8)}
+.chipP strong{font:800 clamp(24px,2.6vw,32px) var(--fd);letter-spacing:-.02em}
+.hint{position:absolute;left:16px;top:16px;z-index:2;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center}
+.hint svg{width:20px;height:20px}
+.tools{position:absolute;left:16px;bottom:16px;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+.tool{min-height:44px;padding:10px 16px;border-radius:999px;border:0;color:#fff;font:700 14px var(--fb);cursor:pointer;background:rgba(14,13,21,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);transition:background .25s,transform .25s var(--ease)}
+.tool:hover{background:rgba(14,13,21,.8);transform:translateY(-2px)}
+.tool[aria-pressed=true]{background:#fff;color:var(--ink)}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:var(--mute);z-index:1}
+.panel{background:#f7f0e9;color:var(--ink);border-radius:32px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:20px}
+.grp>p{font-weight:800;font-size:15px;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px}
+.grp>p em{font-style:normal;font-weight:700;color:#6b6676}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;padding:10px 6px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1.5px #e3d9cc;font-weight:800;font-size:15px;text-align:center;transition:box-shadow .25s,background .25s,transform .25s var(--ease)}
+.opt span small{font-weight:700;font-size:13px;color:#6b6676}
+.opt input:hover+span{transform:translateY(-2px)}
+.opt input:checked+span{background:var(--ink);color:#fff;box-shadow:0 10px 24px rgba(14,13,21,.25)}
+.opt input:checked+span small{color:var(--sun)}
+.opt input:focus-visible+span{outline:3px solid var(--tang);outline-offset:2px}
+.badge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--grad);color:var(--ink);font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:999px;white-space:nowrap;z-index:1;pointer-events:none}
+.field{display:grid;gap:6px;font-weight:700;font-size:14px}
+.field input[type=text]{font:600 16px var(--fb);padding:12px 14px;border-radius:14px;border:1.5px solid #e3d9cc;background:#fff;color:var(--ink);min-height:48px}
+.field input[type=text]:focus{outline:none;border-color:var(--tang);box-shadow:0 0 0 4px rgba(234,97,19,.18)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.up{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1.5px dashed #c9bba8;cursor:pointer;font-weight:800;font-size:15px;min-height:56px;transition:background .25s,border-color .25s}
+.up:hover{background:#fff;border-color:var(--tang)}
+.up svg{width:24px;height:24px;flex:none;color:var(--tang)}
+.up small{display:block;font-weight:600;color:#6b6676;font-size:13px}
+.total{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1.5px solid #e3d9cc;padding-top:18px;margin-top:auto}
+.total small{display:block;font-weight:700;color:#6b6676;font-size:14px}
+.total strong{font:800 clamp(34px,3.6vw,44px) var(--fd);letter-spacing:-.03em;line-height:1}
+.total .up3{font-weight:700;font-size:14px;color:#6b6676;text-align:right;max-width:20ch}
+.panel .btn{width:100%}
+@media(max-width:980px){.cfg{grid-template-columns:minmax(0,1fr)}.stage{min-height:min(560px,120vw)}}
+@media(max-width:600px){.hint span{display:none}.hint{padding:10px}.chipP{top:10px;right:10px;padding:8px 14px;border-radius:18px}.tools{left:10px;right:10px;bottom:10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tool{flex:none;white-space:nowrap;font-size:13.5px;padding:8px 13px}}
+
+/* ---------- precios ---------- */
+.prices{background:var(--paper);color:var(--ink)}
+.prices .lead{color:#4b4658}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:end}
+.pc{background:#fff;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:18px;box-shadow:0 1px 0 #e3d9cc,0 20px 50px rgba(14,13,21,.06);position:relative;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.pc:hover{transform:translateY(-6px);box-shadow:0 30px 60px rgba(14,13,21,.12)}
+.pc.rec{background:var(--ink);color:#fff;padding-block:34px;box-shadow:0 30px 70px rgba(14,13,21,.3)}
+.pc .badge{top:-12px;font-size:13px;padding:5px 14px}
+.pc .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.pc h3{font-size:clamp(26px,2.6vw,34px)}
+.pc .top small{font-weight:700;color:#6b6676}
+.pc.rec .top small{color:rgba(255,255,255,.7)}
+.scale{height:150px;display:flex;align-items:flex-end;justify-content:center;gap:10px;border-radius:18px;background:repeating-linear-gradient(0deg,transparent 0 14px,rgba(14,13,21,.06) 14px 15px),#f4eee6;padding:12px}
+.pc.rec .scale{background:repeating-linear-gradient(0deg,transparent 0 14px,rgba(255,255,255,.07) 14px 15px),#22213a}
+.scale i{display:block;border-radius:5px;background:linear-gradient(150deg,#2a2a33,#0b0b10);box-shadow:inset 0 0 0 2px rgba(170,230,240,.55),0 10px 18px rgba(0,0,0,.25)}
+.scale b{display:block;border-radius:4px;background:#5d5a6a;width:20px;height:42px;opacity:.75}
+.pc.rec .scale b{background:#a7a3b8}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.row .tr{height:12px;border-radius:9px;background:#efe7dc;overflow:hidden}
+.pc.rec .row .tr{background:rgba(255,255,255,.12)}
+.row .tr i{display:block;height:100%;border-radius:9px;background:var(--grad)}
+.row.w .tr i{background:linear-gradient(90deg,#b98a52,#e3c28f)}
+.row strong{font:800 17px var(--fd);letter-spacing:-.02em}
+.note{margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-weight:700}
+.note b{background:var(--ink);color:var(--sun);padding:6px 12px;border-radius:999px}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr)}.pc.rec{order:-1}}
+
+/* ---------- escaneo ---------- */
+.scan{background:var(--cob);overflow:hidden}
+.scan::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 100% 0,rgba(255,255,255,.16),transparent 70%),radial-gradient(40% 50% at 0 100%,rgba(234,97,19,.45),transparent 70%);pointer-events:none}
+.scan .lead{color:rgba(255,255,255,.85)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative}
+.film{border-radius:28px;overflow:hidden;box-shadow:0 40px 90px rgba(5,10,60,.5),0 0 0 1px rgba(255,255,255,.2);aspect-ratio:16/9;background:#000}
+.film video{width:100%;height:100%;object-fit:cover}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:22px;background:rgba(10,16,90,.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);counter-increment:s;transition:transform .35s var(--ease),background .35s}
+.steps li:hover{transform:translateX(6px);background:rgba(10,16,90,.45)}
+.steps li::before{content:counter(s);width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#fff;color:var(--cob);font:800 22px var(--fd)}
+.steps strong{display:block;font-size:17px}
+.steps span{color:rgba(255,255,255,.8);font-size:15px}
+.songs{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.songs span{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 9px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700;font-size:15px}
+.songs span i{width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.songs span i svg{width:14px;height:14px}
+@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- bases ---------- */
+.bases .bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.bc{border-radius:30px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:grid;grid-template-rows:auto 1fr}
+.bc .ph{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:100%;gap:4px;height:clamp(240px,30vw,360px);overflow:hidden}
+.bc .ph img{width:100%;height:100%;min-height:0;object-fit:cover;transition:transform .8s var(--ease)}
+.bc:hover .ph img{transform:scale(1.05)}
+.bc .tx{padding:24px 26px 28px;display:grid;gap:10px}
+.bc .tx p{color:var(--mute)}
+.bc .pr{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.bc .pr span{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);font-weight:700;font-size:14px}
+@media(max-width:820px){.bases .bgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- galería ---------- */
+.gal{background:var(--ink2)}
+.gctl{display:flex;gap:10px}
+.rbtn{width:52px;height:52px;border-radius:50%;border:0;background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .3s var(--ease),background .3s}
+.rbtn:hover{transform:scale(1.08);background:var(--sun)}
+.rbtn svg{width:22px;height:22px}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin;scrollbar-color:var(--or) transparent}
+.strip figure{flex:0 0 clamp(250px,28vw,340px);margin:0;scroll-snap-align:start;border-radius:26px;overflow:hidden;position:relative;aspect-ratio:3/4;background:#222}
+.strip img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.strip figure:hover img{transform:scale(1.06)}
+.strip figcaption{position:absolute;left:10px;right:10px;bottom:10px;padding:12px 14px;border-radius:18px;background:rgba(14,13,21,.78);font-weight:700;font-size:14.5px;line-height:1.35}
+.strip figcaption small{display:block;color:var(--sun);font-size:13px}
+
+/* ---------- usos ---------- */
+.uses .ugrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.uc{position:relative;border-radius:30px;overflow:hidden;min-height:420px;display:flex;align-items:flex-end;padding:26px}
+.uc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.uc:hover img{transform:scale(1.05)}
+.uc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 25%,rgba(14,13,21,.92) 78%)}
+.uc .in{position:relative;z-index:2;display:grid;gap:12px;max-width:44ch}
+.uc .in p{color:rgba(255,255,255,.82)}
+.uc ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.uc li{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700;font-size:14px}
+@media(max-width:820px){.uses .ugrid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- faq ---------- */
+.faq{background:var(--paper);color:var(--ink)}
+.faq .fgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,60px)}
+.faq .lead{color:#4b4658}
+details{border-bottom:1.5px solid #e3d9cc}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:800 clamp(17px,1.6vw,20px) var(--fb)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font:700 22px var(--fb);transition:transform .35s var(--ease)}
+details[open] summary::after{transform:rotate(45deg);background:var(--tang)}
+details p{padding:0 0 20px;color:#3d3948;max-width:62ch}
+@media(max-width:820px){.faq .fgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- cierre ---------- */
+.final{background:var(--grad);color:var(--ink);overflow:hidden}
+.final .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:center}
+.final h2{font-size:clamp(34px,5vw,64px)}
+.final p{font-weight:700;font-size:18px;margin-top:16px;max-width:46ch}
+.cd{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.cd div{background:var(--ink);color:#fff;border-radius:20px;padding:12px 16px;min-width:84px;text-align:center}
+.cd strong{display:block;font:800 30px var(--fd);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cd small{font-weight:700;font-size:13px;color:rgba(255,255,255,.7)}
+.final .act{display:grid;gap:12px;justify-items:start}
+.final .num{font:800 clamp(22px,2.4vw,30px) var(--fd);letter-spacing:-.02em}
+@media(max-width:860px){.final .wrap{grid-template-columns:minmax(0,1fr)}}
+footer{padding:34px max(5vw,16px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mute);font-weight:600;font-size:14.5px}
+
+/* ---------- flotante ---------- */
+.fwa{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;text-decoration:none;font-weight:800;color:#fff;transition:transform .35s var(--ease)}
+.fwa:hover{transform:translateY(-4px)}
+.fwa i{width:44px;height:44px;border-radius:50%;background:#1fae5b;display:grid;place-items:center}
+.fwa svg{width:24px;height:24px}
+@media(max-width:600px){.fwa span{display:none}.fwa{padding:8px}}
+
+/* reveal: solo movimiento, el contenido siempre se ve */
+@supports (animation-timeline:view()){
+ .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+ @keyframes rv{from{transform:translateY(56px) scale(.97)}}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .btn{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<div class="promo" role="region" aria-label="Promoción"><div class="track" id="track"></div></div>
+
+<header class="nav">
+ <nav class="bar glass" aria-label="Principal">
+  <a class="logo" href="#inicio"><i>KM</i>Acrílicos</a>
+  <div class="links"><a href="#crear">Diseña en 3D</a><a href="#precios">Precios</a><a href="#escanear">Cómo suena</a><a href="#trabajos">Trabajos</a></div>
+  <a class="btn b-main b-sm mag wa" data-msg="hero" href="https://wa.me/573005794428" target="_blank" rel="noopener">Cotizar<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ </nav>
+</header>
+
+<main>
+<!-- PUBLICIDAD -->
+<section class="band hero" id="inicio">
+ <div class="wrap">
+  <div>
+   <span class="tag glass" id="xmasTag"><b>Navidad 2026</b><span id="xmasTxt">Regala una canción que se escanea</span></span>
+   <h1><span class="w">Tu canción</span> <span class="w" style="animation-delay:.08s">favorita,</span> <span class="w" style="animation-delay:.16s">en acrílico.</span></h1>
+   <p class="lead">Tu foto, el nombre de la canción y su código de Spotify impresos en acrílico. Lo apuntas con la cámara del celular y empieza a sonar.</p>
+   <div class="price-line"><strong>Desde $29.900</strong><span>10x15 · 15x20 · 20x30 cm</span></div>
+   <div class="ctas">
+    <a class="btn b-main mag" href="#crear">Diseñar el mío en 3D<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn b-wa mag wa" data-msg="hero" href="https://wa.me/573005794428" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>Cotizar por WhatsApp</a>
+   </div>
+   <div class="facts"><span>Base doblada o de madera</span><span>Para regalo o para tu negocio</span><span>Cotizas en un mensaje</span></div>
+  </div>
+  <div class="reel" id="reel">
+   <div class="sticker">Desde<strong>$29.900</strong>COP</div>
+   <div class="card"><video id="vHero" src="assets/video/escaneo-9x16.mp4" poster="assets/video/poster-9x16.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video: cómo se escanea el acrílico con Spotify"></video></div>
+   <button class="sound glass" id="snd" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="sndW" d="M17 9l4 6M21 9l-4 6"/></svg><span>Activar sonido</span></button>
+  </div>
+ </div>
+</section>
+
+<!-- CONFIGURADOR 3D -->
+<section class="band config" id="crear">
+ <div class="wrap">
+  <div class="head rv">
+   <div><h2>Gíralo, cámbialo y míralo antes de pedirlo</h2></div>
+   <p class="lead">Arrastra el acrílico para verlo por todos lados. Elige diseño, tamaño y base, sube tu foto y el precio se actualiza al instante.</p>
+  </div>
+  <div class="cfg">
+   <div class="stage" id="stage">
+    <canvas id="c3d" aria-label="Vista 3D del acrílico. Arrastra para girarlo."></canvas>
+    <div class="load" id="load">Cargando visor 3D…</div>
+    <div class="fallback" id="fb"><img src="assets/img/spotify-frente.jpg" alt="Acrílico con canción y código de Spotify sobre base doblada"></div>
+    <div class="hint glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12m0-1.5V4.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V12m0-3.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-2a6 6 0 0 1-4.7-2.3L4 15.5a1.5 1.5 0 0 1 2.3-1.9L8 15"/></svg><span>Arrastra para girar</span></div>
+    <div class="chipP glass"><small id="chipLbl">15x20 · base doblada</small><strong id="chipPrice">$39.900</strong></div>
+    <div class="tools"><button class="tool" id="tSpin" type="button" aria-pressed="true">Movimiento automático</button><button class="tool" id="tFront" type="button">Ver de frente</button><button class="tool" id="tPhone" type="button" aria-pressed="false">Comparar con celular</button></div>
+   </div>
+
+   <form class="panel" id="panel" autocomplete="off">
+    <div class="grp"><p>Diseño</p>
+     <div class="seg">
+      <label class="opt"><input type="radio" name="design" value="song" checked><span>Canción<small>con código</small></span></label>
+      <label class="opt"><input type="radio" name="design" value="photo"><span>Foto<small>a todo color</small></span></label>
+      <label class="opt"><input type="radio" name="design" value="biz"><span>Negocio<small>logo y QR</small></span></label>
+     </div>
+    </div>
+    <div class="grp"><p>Tamaño <em>en cm</em></p>
+     <div class="seg" id="sizeSeg"></div>
+    </div>
+    <div class="grp"><p>Base</p>
+     <div class="seg two">
+      <label class="opt"><input type="radio" name="base" value="doblada" checked><span>Doblada<small>el mismo acrílico</small></span></label>
+      <label class="opt"><input type="radio" name="base" value="madera"><span>Madera<small>+$3.000</small></span></label>
+     </div>
+    </div>
+    <div class="grp">
+     <p>Personaliza <em id="sampleNote">diseño de ejemplo</em></p>
+     <div style="display:grid;gap:10px">
+      <label class="up" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span id="upTxt">Sube tu foto<small>Se queda en tu celular; la envías por WhatsApp al cotizar</small></span></label>
+      <input class="sr" type="file" id="file" accept="image/*">
+      <div class="fields" id="songFields">
+       <label class="field">Canción<input type="text" id="fSong" value="Día Tras Día" maxlength="34"></label>
+       <label class="field">Artista<input type="text" id="fArt" value="Andrés Cepeda" maxlength="34"></label>
+      </div>
+      <div class="fields" id="bizFields" hidden>
+       <label class="field" style="grid-column:1/-1">Nombre del negocio<input type="text" id="fBiz" value="Tu Negocio" maxlength="22"></label>
+      </div>
+     </div>
+    </div>
+    <div class="total">
+     <div><small>Total</small><strong id="total">$39.900</strong></div>
+     <div class="up3" id="upsell">Con base de madera: $42.900</div>
+    </div>
+    <a class="btn b-wa mag" id="waCfg" href="https://wa.me/573005794428" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>Cotizar este acrílico</a>
+   </form>
+  </div>
+ </div>
+</section>
+
+<!-- PRECIOS -->
+<section class="band prices" id="precios">
+ <div class="wrap">
+  <div class="head rv"><h2>Precios por tamaño y base</h2><p class="lead">Mismo precio para diseño de canción, foto o negocio. Las figuras están dibujadas a escala junto a un celular.</p></div>
+  <div class="pgrid" id="pgrid"></div>
+  <p class="note rv"><b>+$3.000</b>Pasar de base doblada a base de madera cuesta lo mismo en cualquier tamaño.</p>
+ </div>
+</section>
+
+<!-- ESCANEO -->
+<section class="band scan" id="escanear">
+ <div class="wrap">
+  <div class="head rv"><h2>Así suena tu acrílico</h2><p class="lead">El código de la parte de abajo es el código de Spotify de tu canción. Se lee desde la misma app, sin descargar nada más.</p></div>
+  <div class="sgrid">
+   <div class="film rv"><video id="vScan" data-src="assets/video/escaneo-16x9.mp4" poster="assets/video/poster-16x9.jpg" muted loop playsinline preload="none" controls aria-label="Video horizontal del escaneo"></video></div>
+   <div>
+    <ol class="steps">
+     <li><div><strong>Abre Spotify</strong><span>En el celular, con internet.</span></div></li>
+     <li><div><strong>Toca Buscar y luego la cámara</strong><span>El ícono está arriba, a la derecha.</span></div></li>
+     <li><div><strong>Apunta al código del acrílico</strong><span>Las barritas de la parte de abajo.</span></div></li>
+     <li><div><strong>La canción empieza a sonar</strong><span>También sirve con una playlist o un pódcast.</span></div></li>
+    </ol>
+    <div class="songs"><span><i><svg viewBox="0 0 24 24" fill="#2b3ff0"><path d="M8 5v14l11-7z"/></svg></i>Día Tras Día · Andrés Cepeda</span><span><i><svg viewBox="0 0 24 24" fill="#2b3ff0"><path d="M8 5v14l11-7z"/></svg></i>Wake Me Up · Avicii</span><span><i><svg viewBox="0 0 24 24" fill="#2b3ff0"><path d="M8 5v14l11-7z"/></svg></i>La que tú elijas</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- BASES -->
+<section class="band bases" id="bases">
+ <div class="wrap">
+  <div class="head rv"><h2>Dos bases, el mismo acrílico</h2><p class="lead">Las dos sostienen el acrílico de pie. Cambia el acabado y el precio.</p></div>
+  <div class="bgrid">
+   <article class="bc rv">
+    <div class="ph"><img src="assets/img/foto-doblada.jpg" alt="Foto impresa en acrílico con base doblada" loading="lazy"><img src="assets/img/perfil-doblada.jpg" alt="Perfil de la base doblada" loading="lazy"></div>
+    <div class="tx"><h3>Base doblada</h3><p>La parte de abajo del acrílico se dobla y forma su propio soporte. Liviano, transparente y moderno.</p><div class="pr"><span>10x15 $29.900</span><span>15x20 $39.900</span><span>20x30 $49.900</span></div></div>
+   </article>
+   <article class="bc rv">
+    <div class="ph"><img src="assets/img/ammar-madera.jpg" alt="Letrero AMMAR en acrílico negro sobre base de madera" loading="lazy"><img src="assets/img/reposteria-madera.jpg" alt="Letreros de Instagram y pagos sobre base de madera" loading="lazy"></div>
+    <div class="tx"><h3>Base de madera</h3><p>El acrílico va encajado en un bloque de madera. Se ve más firme en escritorios, mostradores y recepciones.</p><div class="pr"><span>10x15 $32.900</span><span>15x20 $42.900</span><span>20x30 $52.900</span></div></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="band gal" id="trabajos">
+ <div class="wrap">
+  <div class="head rv"><div><h2>Trabajos reales</h2><p class="lead" style="margin-top:14px">Fotos de acrílicos que ya hicimos.</p></div><div class="gctl"><button class="rbtn" id="gPrev" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="rbtn" id="gNext" type="button" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Galería de trabajos"></div>
+ </div>
+</section>
+
+<!-- USOS -->
+<section class="band uses">
+ <div class="wrap">
+  <div class="head rv"><h2>¿Para regalar o para tu negocio?</h2><p class="lead">Escríbenos con la idea y armamos el diseño contigo.</p></div>
+  <div class="ugrid">
+   <article class="uc rv"><img src="assets/img/spotify-frente.jpg" alt="" loading="lazy"><div class="in"><h3>Para regalar</h3><p>Una foto juntos con la canción de ustedes, lista para escanear.</p><ul><li>Navidad</li><li>Aniversario</li><li>Cumpleaños</li><li>Grado</li><li>Amigo secreto</li></ul><a class="btn b-main mag wa" data-msg="regalo" href="https://wa.me/573005794428" target="_blank" rel="noopener">Quiero uno para regalar<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+   <article class="uc rv"><img src="assets/img/reposteria-madera.jpg" alt="" loading="lazy"><div class="in"><h3>Para tu negocio</h3><p>Tu logo, tus redes y el QR de pagos en el mostrador.</p><ul><li>Logo</li><li>QR de pagos</li><li>Instagram</li><li>Horarios</li><li>Menú</li></ul><a class="btn b-ghost mag wa" data-msg="negocio" href="https://wa.me/573005794428" target="_blank" rel="noopener">Quiero uno para mi negocio<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></article>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="band faq" id="preguntas">
+ <div class="wrap fgrid">
+  <div class="rv"><h2>Preguntas rápidas</h2><p class="lead" style="margin-top:16px">¿Otra duda? Escríbenos al WhatsApp 300 579 4428.</p></div>
+  <div>
+   <details open><summary>¿El código de verdad hace sonar la canción?</summary><p>Sí. El acrílico lleva el código de Spotify de tu canción. Se escanea desde la app de Spotify: Buscar, luego el ícono de la cámara, y apuntas al código.</p></details>
+   <details><summary>¿Qué tengo que enviar?</summary><p>Tu foto y el nombre de la canción con el artista (o el enlace de Spotify). Para negocio: tu logo, tus redes o el QR que quieras mostrar.</p></details>
+   <details><summary>¿Cuál es la diferencia entre las bases?</summary><p>En la base doblada el mismo acrílico se dobla para pararse solo. En la de madera el acrílico va encajado en un bloque de madera. La de madera cuesta $3.000 más en cualquier tamaño.</p></details>
+   <details><summary>¿Qué tamaños hay?</summary><p>10x15, 15x20 y 20x30 cm. Con base doblada: $29.900, $39.900 y $49.900. Con base de madera: $32.900, $42.900 y $52.900.</p></details>
+   <details><summary>¿Cómo hago el pedido?</summary><p>Arma tu acrílico en el visor 3D y toca «Cotizar este acrílico». Se abre WhatsApp con tu pedido escrito; solo adjuntas la foto y lo envías.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- CIERRE -->
+<section class="band final">
+ <div class="wrap">
+  <div>
+   <h2 id="finalH">Regala una canción esta Navidad</h2>
+   <p>Desde $29.900. Tres tamaños, dos bases y tu canción lista para escanear.</p>
+   <div class="cd" id="cd" aria-label="Tiempo para Nochebuena"></div>
+  </div>
+  <div class="act">
+   <a class="btn b-ink mag wa" data-msg="hero" href="https://wa.me/573005794428" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg>Cotizar por WhatsApp</a>
+   <span class="num">300 579 4428</span>
+   <a class="btn b-ghost mag" href="#crear" style="color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)">Diseñar en 3D primero</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><span>KM Acrílicos · por KM Fotografía</span><span>WhatsApp 300 579 4428 · Precios en pesos colombianos</span></footer>
+
+<a class="fwa glass wa" data-msg="hero" href="https://wa.me/573005794428" target="_blank" rel="noopener" aria-label="Cotizar por WhatsApp"><i><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2Z"/></svg></i><span>Cotizar</span></a>
+
+<script>
+{
+const WA='https://wa.me/573005794428?text=';
+const PRICE={doblada:{'10x15':29900,'15x20':39900,'20x30':49900},madera:{'10x15':32900,'15x20':42900,'20x30':52900}};
+const SIZES={'10x15':[10,15],'15x20':[15,20],'20x30':[20,30]};
+const DNAME={song:'Canción con código de Spotify',photo:'Foto a todo color',biz:'Letrero para negocio'};
+const fmt=n=>'$'+n.toLocaleString('es-CO');
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S={design:'song',size:'15x20',base:'doblada',song:'Día Tras Día',art:'Andrés Cepeda',biz:'Tu Negocio',img:null,spin:true,phone:false};
+
+/* ---- Navidad: cuenta regresiva real a Nochebuena ---- */
+const XMAS=new Date(2026,11,24,0,0,0);
+function left(){const ms=XMAS-new Date();if(ms<=0)return null;const s=Math.floor(ms/1000);return{d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60}}
+const L0=left();
+const days=L0?(L0.d===0?'Hoy es el último día antes de Nochebuena':`Faltan ${L0.d} ${L0.d===1?'día':'días'} para Nochebuena`):'Regala una canción que se escanea';
+const items=['Navidad 2026',days,'Regala una canción que se escanea','Desde $29.900','10x15 · 15x20 · 20x30 cm','Base doblada o de madera','Cotiza por WhatsApp 300 579 4428'];
+$('track').innerHTML=[...items,...items].map(t=>`<span>${t}</span>`).join('');
+if(L0)$('xmasTxt').textContent=L0.d>0?`Faltan ${L0.d} ${L0.d===1?'día':'días'} para Nochebuena`:'Último día antes de Nochebuena';
+else{$('xmasTag').querySelector('b').textContent='Regalo';$('finalH').textContent='Regala una canción'}
+function tick(){const l=left();const cd=$('cd');if(!l){cd.hidden=true;return}cd.innerHTML=[[l.d,'días'],[l.h,'horas'],[l.m,'min'],[l.s,'seg']].map(([v,k])=>`<div><strong>${String(v).padStart(2,'0')}</strong><small>${k}</small></div>`).join('')}
+tick();setInterval(tick,1000);
+
+/* ---- mensajes de WhatsApp ---- */
+const MSG={hero:'Hola KM Acrílicos, quiero cotizar un acrílico personalizado.',regalo:'Hola KM Acrílicos, quiero un acrílico para regalar. ¿Me ayudas con el diseño?',negocio:'Hola KM Acrílicos, quiero un acrílico para mi negocio (logo, redes o QR de pagos).'};
+document.querySelectorAll('a.wa[data-msg]').forEach(a=>a.href=WA+encodeURIComponent(MSG[a.dataset.msg]));
+function cfgMsg(){const l=[`Hola KM Acrílicos, quiero cotizar este acrílico:`,`• Diseño: ${DNAME[S.design]}`,`• Tamaño: ${S.size} cm`,`• Base: ${S.base==='madera'?'de madera':'doblada'}`,`• Precio en la página: ${fmt(PRICE[S.base][S.size])}`];
+ if(S.design==='song')l.push(`• Canción: ${S.song} – ${S.art}`);if(S.design==='biz')l.push(`• Negocio: ${S.biz}`);
+ l.push(S.design==='biz'?'Te envío el logo por aquí.':'Te envío la foto por aquí.');return WA+encodeURIComponent(l.join('\n'))}
+
+/* brillo del vidrio que sigue el puntero */
+document.querySelectorAll('.glass').forEach(g=>g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px')}));
+
+/* ---- video del anuncio: inclinación 3D y sonido ---- */
+const reel=$('reel'),card=reel.querySelector('.card');
+if(!RM)reel.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=reel.getBoundingClientRect();card.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*18+'deg');card.style.setProperty('--rx',(.5-(e.clientY-r.top)/r.height)*12+'deg')});
+reel.addEventListener('pointerleave',()=>{card.style.removeProperty('--ry');card.style.removeProperty('--rx')});
+const vH=$('vHero');
+$('snd').addEventListener('click',()=>{vH.muted=!vH.muted;if(!vH.muted){vH.currentTime=0;vH.play().catch(()=>{})}$('snd').setAttribute('aria-pressed',String(!vH.muted));$('snd').querySelector('span').textContent=vH.muted?'Activar sonido':'Silenciar';$('sndW').setAttribute('d',vH.muted?'M17 9l4 6M21 9l-4 6':'M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12')});
+if(RM)vH.removeAttribute('autoplay'),vH.pause();
+const vS=$('vScan');const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!vS.src){vS.src=vS.dataset.src}if(!RM)vS.play().catch(()=>{})}else vS.pause()}),{threshold:.35});io.observe(vS);
+
+/* ---- precios a escala ---- */
+const PH=[7.1,14.7];
+$('pgrid').innerHTML=['20x30','15x20','10x15'].map(k=>{const[w,h]=SIZES[k],sc=4.3;const rec=k==='15x20';
+ return`<article class="pc rv ${rec?'rec':''}">${rec?'<span class="badge">Recomendado para regalo</span>':''}<div class="top"><h3>${k.replace('x',' × ')}</h3><small>cm</small></div>
+ <div class="scale" aria-hidden="true"><i style="width:${w*sc}px;height:${h*sc}px"></i><b style="width:${PH[0]*sc}px;height:${PH[1]*sc}px;border-radius:${sc*1.1}px"></b></div>
+ <div class="rows">${['doblada','madera'].map(b=>`<div class="row ${b==='madera'?'w':''}"><span>Base ${b==='madera'?'de madera':'doblada'}</span><span class="tr"><i style="width:${PRICE[b][k]/52900*100}%"></i></span><strong>${fmt(PRICE[b][k])}</strong></div>`).join('')}</div>
+ <button class="btn ${rec?'b-main':'b-ink'} b-sm mag" type="button" data-pick="${k}">Elegir ${k}<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></article>`}).join('');
+document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{setSize(b.dataset.pick);$('crear').scrollIntoView({behavior:RM?'auto':'smooth'})}));
+/* ---- galería ---- */
+const GAL=[['spotify-frente','Placa con canción y código','Base doblada'],['ammar-frente','Letrero de marca AMMAR','Base de madera'],['reposteria-madera','Instagram y pagos para Repostería de Mamá','Base de madera'],['foto-doblada','Foto temática impresa','Base doblada'],['spiderman','Diseño de Spider-Man','Acrílico impreso'],['stranger-things','Póster de Stranger Things','Acrílico impreso'],['ammar-madera','AMMAR en la vitrina','Base de madera'],['detalle-doblada','Detalle del doblez','Base doblada']];
+$('strip').innerHTML=GAL.map(([f,t,s])=>`<figure><img src="assets/img/${f}.jpg" alt="${t}" loading="lazy"><figcaption><small>${s}</small>${t}</figcaption></figure>`).join('');
+const strip=$('strip');const step=d=>{const f=strip.querySelector('figure');strip.scrollBy({left:d*(f.offsetWidth+16),behavior:RM?'auto':'smooth'})};
+$('gPrev').addEventListener('click',()=>step(-1));$('gNext').addEventListener('click',()=>step(1));
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* ---- botones: magnético + onda al tocar ---- */
+document.querySelectorAll('.btn').forEach(b=>{
+ b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=document.createElement('span');s.className='rp';s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),700)});
+ if(RM||!b.classList.contains('mag'))return;
+ b.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.setProperty('--bx',((e.clientX-r.left)/r.width-.5)*10+'px');b.style.setProperty('--by',((e.clientY-r.top)/r.height-.5)*10-3+'px')});
+ b.addEventListener('pointerleave',()=>{b.style.setProperty('--bx','0px');b.style.setProperty('--by','0px')});
+});
+/* ---- configurador ---- */
+$('sizeSeg').innerHTML=Object.keys(SIZES).map(k=>`<label class="opt">${k==='15x20'?'<b class="badge">Para regalo</b>':''}<input type="radio" name="size" value="${k}" ${k===S.size?'checked':''}><span>${k}<small data-p="${k}"></small></span></label>`).join('');
+let shown=PRICE[S.base][S.size],anim=0;
+function countTo(v){const from=shown,t0=performance.now();cancelAnimationFrame(anim);const go=n=>{const k=RM?1:Math.min(1,(n-t0)/450),e=1-Math.pow(1-k,4);shown=Math.round(from+(v-from)*e);$('total').textContent=fmt(Math.round(shown/100)*100);if(k<1)anim=requestAnimationFrame(go);else $('total').textContent=fmt(v)};anim=requestAnimationFrame(go)}
+function ui(){const p=PRICE[S.base][S.size];countTo(p);$('chipPrice').textContent=fmt(p);$('chipLbl').textContent=`${S.size} · base ${S.base==='madera'?'de madera':'doblada'}`;
+ document.querySelectorAll('[data-p]').forEach(s=>s.textContent=fmt(PRICE[S.base][s.dataset.p]));
+ $('upsell').textContent=S.base==='doblada'?`Con base de madera: ${fmt(PRICE.madera[S.size])}`:`Con base doblada: ${fmt(PRICE.doblada[S.size])}`;
+ $('songFields').hidden=S.design!=='song';$('bizFields').hidden=S.design!=='biz';
+ $('upTxt').firstChild.textContent=S.design==='biz'?(S.img?'Cambiar logo':'Sube tu logo'):(S.img?'Cambiar foto':'Sube tu foto');
+ $('sampleNote').textContent=S.img?'con tu imagen':'diseño de ejemplo';
+ $('waCfg').href=cfgMsg()}
+function setSize(k){S.size=k;document.querySelector(`input[name=size][value="${k}"]`).checked=true;ui();window.km3d&&km3d.rebuild()}
+$('panel').addEventListener('change',e=>{const n=e.target.name;if(n==='design'){S.design=e.target.value;ui();window.km3d&&km3d.retex()}if(n==='size')setSize(e.target.value);if(n==='base'){S.base=e.target.value;ui();window.km3d&&km3d.rebuild()}});
+$('panel').addEventListener('submit',e=>e.preventDefault());
+let tT;[['fSong','song'],['fArt','art'],['fBiz','biz']].forEach(([id,k])=>$(id).addEventListener('input',e=>{S[k]=e.target.value.trim()||' ';$('waCfg').href=cfgMsg();clearTimeout(tT);tT=setTimeout(()=>window.km3d&&km3d.retex(),120)}));
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{S.img=im;ui();window.km3d&&km3d.retex()};im.src=r.result};r.readAsDataURL(f)});
+ui();
+
+/* ---- visor 3D (three.js) ---- */
+const stage=$('stage');
+function fail(){$('load').hidden=true;$('c3d').style.display='none';$('fb').style.display='grid'}
+function loadJS(src){return new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function boot(){
+ try{
+  const r=await fetch('assets/vendor/three.min.js');const tot=+r.headers.get('content-length')||607784;let got=0;const rd=r.body.getReader();
+  for(;;){const{done,value}=await rd.read();if(done)break;got+=value.length;$('load').textContent=`Cargando visor 3D… ${Math.min(100,Math.round(got/tot*100))}%`}
+  await loadJS('assets/vendor/three.min.js');await loadJS('assets/vendor/RoundedBoxGeometry.js');await loadJS('assets/vendor/RoomEnvironment.js');
+  await Promise.all([document.fonts.load('800 40px Manrope'),document.fonts.load('600 20px Manrope'),document.fonts.load('800 40px Unbounded')]);
+  init3d();
+ }catch(err){console.warn(err);fail()}
+}
+const imgs={};function getImg(n){return imgs[n]||(imgs[n]=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='assets/img/'+n}))}
+
+function init3d(){
+ const T=THREE,cv=$('c3d');
+ let R;try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){fail();return}
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.08;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+ const sc=new T.Scene();const pm=new T.PMREMGenerator(R);sc.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;
+ const cam=new T.PerspectiveCamera(30,1,1,600);
+ sc.add(new T.HemisphereLight(0xffffff,0x332244,.35));
+ const key=new T.DirectionalLight(0xfff1e0,1.5);key.position.set(-30,60,45);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:10,far:200});key.shadow.radius=6;key.shadow.bias=-.0004;sc.add(key);
+ const rimO=new T.PointLight(0xf88f22,2.2,140);rimO.position.set(-35,18,-30);sc.add(rimO);
+ const rimB=new T.PointLight(0x4b5bff,2.4,140);rimB.position.set(38,26,-24);sc.add(rimB);
+ const ground=new T.Mesh(new T.PlaneGeometry(400,400),new T.ShadowMaterial({opacity:.38}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;sc.add(ground);
+ const root=new T.Group();sc.add(root);let model=new T.Group();root.add(model);
+ const glassM=new T.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.03,transmission:1,thickness:.5,ior:1.49,clearcoat:1,clearcoatRoughness:.02,attenuationColor:new T.Color(0xcffff4),attenuationDistance:6,envMapIntensity:1.3,side:T.DoubleSide});
+ const printM=new T.MeshPhysicalMaterial({roughness:.3,metalness:0,clearcoat:.6,clearcoatRoughness:.08,envMapIntensity:.45,transparent:true,alphaTest:.4});
+ const backM=new T.MeshStandardMaterial({color:0x17171c,roughness:.35,envMapIntensity:.5});
+ let tex=null;function newTex(W,H){if(tex)tex.dispose();const c=document.createElement('canvas');c.width=W;c.height=H;tex=new T.CanvasTexture(c);tex.encoding=T.sRGBEncoding;tex.anisotropy=R.capabilities.getMaxAnisotropy();printM.map=tex;printM.needsUpdate=true}
+ /* madera */
+ const wc=document.createElement('canvas');wc.width=1024;wc.height=256;const wx=wc.getContext('2d');wx.fillStyle='#dcb682';wx.fillRect(0,0,1024,256);
+ for(let i=0;i<90;i++){const y=Math.random()*256,a=.05+Math.random()*.16;wx.strokeStyle=`rgba(${120+Math.random()*40|0},${78+Math.random()*30|0},40,${a})`;wx.lineWidth=1+Math.random()*3;wx.beginPath();for(let x=0;x<=1024;x+=16){wx.lineTo(x,y+Math.sin(x/90+i)*6+Math.sin(x/23+i*3)*1.5)}wx.stroke()}
+ const woodT=new T.CanvasTexture(wc);woodT.encoding=T.sRGBEncoding;const woodM=new T.MeshStandardMaterial({map:woodT,roughness:.62,metalness:0});
+ const slotM=new T.MeshStandardMaterial({color:0x3a2412,roughness:.9});
+ const t=.45;
+ function rr(w,h,rt,rb){const s=new T.Shape(),x=-w/2;s.moveTo(x+rb,0);s.lineTo(x+w-rb,0);if(rb)s.quadraticCurveTo(x+w,0,x+w,rb);s.lineTo(x+w,h-rt);if(rt)s.quadraticCurveTo(x+w,h,x+w-rt,h);s.lineTo(x+rt,h);if(rt)s.quadraticCurveTo(x,h,x,h-rt);s.lineTo(x,rb);if(rb)s.quadraticCurveTo(x,0,x+rb,0);return s}
+ function slab(w,h,rt,rb){const g=new T.ExtrudeGeometry(rr(w,h,rt,rb),{depth:t,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:2,curveSegments:10});g.translate(0,0,-t/2);const m=new T.Mesh(g,glassM);m.castShadow=true;return m}
+ function printed(parent,w,h){const p=new T.Mesh(new T.PlaneGeometry(w,h),printM);p.position.set(0,h/2,t/2+.09);parent.add(p);const b=new T.Mesh(new T.PlaneGeometry(w-.1,h-.1),backM);b.rotation.y=Math.PI;b.position.set(0,h/2,-t/2-.09);parent.add(b)}
+ let phone=null;
+ function makePhone(){const g=new T.Group();const body=new T.Mesh(new T.RoundedBoxGeometry(7.1,14.7,.8,6,.5),new T.MeshPhysicalMaterial({color:0x1c1c22,roughness:.3,metalness:.6,clearcoat:1}));body.castShadow=true;g.add(body);
+  const sc2=document.createElement('canvas');sc2.width=256;sc2.height=520;const x=sc2.getContext('2d');const gr=x.createLinearGradient(0,0,256,520);gr.addColorStop(0,'#2b3ff0');gr.addColorStop(1,'#ea6113');x.fillStyle=gr;x.fillRect(0,0,256,520);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,256,520);x.fillStyle='#fff';x.font='800 26px Manrope';x.fillText('Celular',24,470);x.font='600 18px Manrope';x.fillText('≈ 7 × 15 cm',24,498);
+  const st=new T.CanvasTexture(sc2);st.encoding=T.sRGBEncoding;const scr=new T.Mesh(new T.PlaneGeometry(6.6,14.2),new T.MeshBasicMaterial({map:st}));scr.position.z=.41;g.add(scr);return g}
+ function build(){
+  root.remove(model);model.traverse(o=>{if(o.geometry)o.geometry.dispose()});model=new T.Group();root.add(model);
+  const[w,h]=SIZES[S.size];
+  if(S.base==='madera'){
+   const bw=w+1.4,bh=2.6,bd=5.2+w*.06;const base=new T.Mesh(new T.RoundedBoxGeometry(bw,bh,bd,4,.55),woodM);base.position.y=bh/2;base.castShadow=base.receiveShadow=true;model.add(base);
+   const slot=new T.Mesh(new T.BoxGeometry(w+.3,.04,t+.2),slotM);slot.position.y=bh+.01;model.add(slot);
+   const up=slab(w,h,.7,.7);up.position.y=bh-.9;printed(up,w-.06,h-.06);up.children.forEach(c=>c.position.y+=.03);model.add(up);
+  }else{
+   const rm=.7,ang=8*Math.PI/180,Lf=Math.max(5,h*.32);
+   const bend=new T.Shape();bend.absarc(0,0,rm+t/2,-Math.PI/2,ang,false);bend.absarc(0,0,rm-t/2,ang,-Math.PI/2,true);
+   const bg=new T.ExtrudeGeometry(bend,{depth:w,bevelEnabled:false,curveSegments:24});const bm=new T.Mesh(bg,glassM);bm.rotation.y=-Math.PI/2;bm.position.set(w/2,t/2+rm,-rm);bm.castShadow=true;model.add(bm);
+   const foot=new T.Mesh(new T.ExtrudeGeometry(rr(w,Lf,.9,0),{depth:t,bevelEnabled:false,curveSegments:10}),glassM);foot.rotation.x=-Math.PI/2;foot.position.set(0,0,-rm);foot.castShadow=true;model.add(foot);
+   const up=slab(w,h,.7,0);up.position.set(0,t/2+rm+rm*Math.sin(ang),-rm+rm*Math.cos(ang));up.rotation.x=-ang;printed(up,w-.06,h-.3);up.children.forEach(c=>c.position.y+=.25);model.add(up);
+  }
+  if(S.phone){phone=phone||makePhone();phone.position.set(w/2+6.5,14.7/2+.02,4);phone.rotation.set(-.08,-.35,0);model.add(phone)}
+  fit();retex();
+ }
+ /* --- diseños impresos --- */
+ const P2=(d,s)=>{const p=new Path2D(d);return{p,s}};
+ const ICO={sh:'M3 6h3c5 0 7 12 12 12h3M3 18h3c2 0 3.5-2 4.6-4.6M14 8.5C15 7 16.3 6 18 6h3M18 3l3 3-3 3M18 15l3 3-3 3',pv:'M6 5h2.4v14H6zM20 5v14L9.5 12z',nx:'M15.6 5H18v14h-2.4zM4 5v14l10.5-7z',rp:'M17 2l3 3-3 3M4 11V9a4 4 0 014-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 01-4 4H4',ht:'M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.2 0 3.7 1.3 5.2 3 1.5-1.7 3-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z'};
+ function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+ function icon(x,d,cx,cy,sz,fill){x.save();x.translate(cx-sz/2,cy-sz/2);x.scale(sz/24,sz/24);const p=new Path2D(d);if(fill){x.fillStyle='#fff';x.fill(p)}else{x.strokeStyle='#fff';x.lineWidth=2;x.lineCap='round';x.lineJoin='round';x.stroke(p)}x.restore()}
+ function cover(x,im,X,Y,W,H){const r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,X+(W-w)/2,Y+(H-h)/2,w,h)}
+ function rrect(x,X,Y,W,H,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.closePath()}
+ function fitText(x,txt,max,size,weight,fam){let s=size;do{x.font=`${weight} ${s}px ${fam}`;s-=2}while(x.measureText(txt).width>max&&s>10)}
+ async function retex(){
+  const[w,h]=SIZES[S.size];const W=1024,H=Math.round(W*h/w);if(!tex||tex.image.width!==W||tex.image.height!==H)newTex(W,H);const c=tex.image,x=c.getContext('2d');x.clearRect(0,0,W,H);
+  const corner=.7/w*W;rrect(x,0,0,W,H,S.base==='doblada'?0:corner);if(S.base==='doblada'){x.beginPath();x.moveTo(0,H);x.lineTo(0,corner);x.arcTo(0,0,corner,0,corner);x.lineTo(W-corner,0);x.arcTo(W,0,W,corner,corner);x.lineTo(W,H);x.closePath()}x.save();x.clip();
+  const m=W*.075;
+  if(S.design==='song'){
+   const g=x.createLinearGradient(0,0,W*.3,H);g.addColorStop(0,'#15151a');g.addColorStop(.6,'#050507');g.addColorStop(1,'#0c0c10');x.fillStyle=g;x.fillRect(0,0,W,H);
+   const ww=W-2*m,wh=ww*.7,r=W*.06;const im=S.img||await getImg('tex-retrato.jpg');
+   x.save();rrect(x,m,m,ww,wh,r);x.clip();if(im)cover(x,im,m,m,ww,wh);x.restore();x.lineWidth=W*.01;x.strokeStyle='#f2f2f2';rrect(x,m,m,ww,wh,r);x.stroke();
+   let y=m+wh+H*.085;x.fillStyle='#fff';x.textAlign='center';fitText(x,S.song,W*.7,W*.07,800,'Manrope');x.fillText(S.song,W/2,y);
+   y+=W*.058;x.fillStyle='#d6d6d6';fitText(x,S.art,W*.7,W*.038,600,'Manrope');x.fillText(S.art,W/2,y);
+   icon(x,ICO.ht,W-m-W*.03,y-W*.03,W*.055,1);
+   y+=H*.05;x.fillStyle='rgba(255,255,255,.35)';rrect(x,m,y,W-2*m,W*.009,W*.005);x.fill();x.fillStyle='#fff';rrect(x,m,y,(W-2*m)*.16,W*.009,W*.005);x.fill();x.beginPath();x.arc(m+(W-2*m)*.16,y+W*.0045,W*.017,0,7);x.fill();
+   x.font=`700 ${W*.028}px Manrope`;x.fillStyle='#e6e6e6';x.textAlign='left';x.fillText('0:37',m,y+W*.06);x.textAlign='right';x.fillText('4:07',W-m,y+W*.06);
+   const cy=y+W*.15+(H-W*1.33)*.25,gap=W*.15;
+   icon(x,ICO.sh,W/2-gap*2,cy,W*.05,0);icon(x,ICO.pv,W/2-gap,cy,W*.05,1);icon(x,ICO.nx,W/2+gap,cy,W*.05,1);icon(x,ICO.rp,W/2+gap*2,cy,W*.05,0);
+   x.lineWidth=W*.008;x.strokeStyle='#fff';x.beginPath();x.arc(W/2,cy,W*.07,0,7);x.stroke();x.fillStyle='#fff';x.beginPath();x.moveTo(W/2-W*.02,cy-W*.033);x.lineTo(W/2+W*.035,cy);x.lineTo(W/2-W*.02,cy+W*.033);x.fill();
+   const ch=W*.11,cyy=H-m-ch;x.beginPath();x.arc(m+W*.03+ch/2,cyy+ch/2,ch/2,0,7);x.fill();
+   x.strokeStyle='#0e0d15';x.lineWidth=W*.011;x.lineCap='round';[[-.22,.2],[-.11,.36],[0,.26],[.11,.42],[.22,.18]].forEach(([dx,hh])=>{x.beginPath();x.moveTo(m+W*.03+ch/2+dx*ch,cyy+ch/2-hh*ch/2);x.lineTo(m+W*.03+ch/2+dx*ch,cyy+ch/2+hh*ch/2);x.stroke()});
+   const rnd=hash(S.song+S.art),bx0=m+W*.03+ch+W*.04,bx1=W-m-W*.03,n=23;x.strokeStyle='#fff';x.lineWidth=W*.012;
+   for(let i=0;i<n;i++){let v=.25+rnd()*.75;if(i===0||i===n-1||i===11)v=.55;const bx=bx0+(bx1-bx0)*i/(n-1);x.beginPath();x.moveTo(bx,cyy+ch/2-v*ch/2);x.lineTo(bx,cyy+ch/2+v*ch/2);x.stroke()}
+  }else if(S.design==='photo'){
+   const im=S.img||await getImg('tex-foto.jpg');x.fillStyle='#222';x.fillRect(0,0,W,H);if(im)cover(x,im,0,0,W,H);
+  }else{
+   x.fillStyle='#08080a';x.fillRect(0,0,W,H);const gold=x.createLinearGradient(0,0,W,H*.4);gold.addColorStop(0,'#f6dc9a');gold.addColorStop(.5,'#c9994a');gold.addColorStop(1,'#f3d48c');
+   let y=H*.08;
+   if(S.img){const im=S.img,bw=W*.6,bh=H*.3,r=Math.min(bw/im.width,bh/im.height);x.drawImage(im,(W-im.width*r)/2,y+(bh-im.height*r)/2,im.width*r,im.height*r);y+=bh+H*.03}
+   else{x.fillStyle=gold;x.textAlign='center';x.font=`300 ${W*.3}px Unbounded`;x.fillText((S.biz.trim()[0]||'T').toUpperCase(),W/2,y+W*.28);x.strokeStyle=gold;x.lineWidth=W*.004;x.beginPath();x.moveTo(W*.36,y+W*.32);x.lineTo(W*.64,y-W*.02);x.stroke();y+=W*.4}
+   x.fillStyle=gold;x.textAlign='center';fitText(x,S.biz.toUpperCase(),W*.84,W*.085,400,'Manrope');if('letterSpacing' in x)x.letterSpacing=W*.012+'px';x.fillText(S.biz.toUpperCase(),W/2,y+W*.06);if('letterSpacing' in x)x.letterSpacing='0px';
+   y+=W*.11;x.fillStyle='#bdbdbd';x.font=`600 ${W*.032}px Manrope`;x.fillText('Diseño de ejemplo',W/2,y);
+   y+=H*.04;x.fillStyle='rgba(255,255,255,.35)';x.fillRect(W*.2,y,W*.6,2);
+   y+=H*.06;x.textAlign='left';x.fillStyle='#fff';x.font=`600 ${W*.04}px Manrope`;
+   [['@tunegocio','ig'],['555 123 4567','wa'],['Pedidos y domicilios','pin']].forEach(([s],i)=>{const yy=y+i*W*.085;x.strokeStyle='#fff';x.lineWidth=W*.005;rrect(x,W*.22,yy-W*.038,W*.05,W*.05,W*.014);x.stroke();x.fillText(s,W*.31,yy)});
+   const q=Math.min(W*.32,H-(y+W*.3)-m);if(q>W*.15){const qx=(W-q)/2,qy=H-m-q;x.fillStyle='#fff';rrect(x,qx-W*.02,qy-W*.02,q+W*.04,q+W*.04,W*.02);x.fill();const rnd=hash(S.biz),N=21,cs=q/N;x.fillStyle='#08080a';for(let i=0;i<N;i++)for(let j=0;j<N;j++){const f=(i<7&&j<7)||(i<7&&j>13)||(i>13&&j<7);if(f?((i%6===0||j%6===0||(i%20>1&&i%20<5&&j%20>1&&j%20<5))&&!(i>6&&i<14)):rnd()>.5)x.fillRect(qx+j*cs,qy+i*cs,cs+.5,cs+.5)}}
+  }
+  x.restore();tex.needsUpdate=true;backM.color.set(S.design==='photo'?0xe9e9ec:0x17171c);
+ }
+ /* --- cámara, interacción --- */
+ let rotY=-.5,rotX=0,vel=0,drag=false,lx=0,ly=0,idle=0,front=false,sw=0;
+ function fit(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;const needH=35,needW=S.phone?44:32;const tn=Math.tan(cam.fov*Math.PI/360);const d=Math.max(needH/(2*tn),needW/(2*tn*cam.aspect))*1.06;cam.position.set(0,needH*.55+d*.16,d);cam.lookAt(0,needH*.42,0);cam.updateProjectionMatrix()}
+ cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;vel=0;idle=0;front=false;cv.setPointerCapture(e.pointerId)});
+ cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;rotY+=dx*.01;vel=dx*.01;if(e.pointerType==='mouse')rotX=Math.max(-.25,Math.min(.35,rotX+dy*.004))});
+ const end=()=>{drag=false};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ $('tSpin').addEventListener('click',e=>{S.spin=!S.spin;e.currentTarget.setAttribute('aria-pressed',S.spin)});
+ $('tFront').addEventListener('click',()=>{front=true;vel=0});
+ $('tPhone').addEventListener('click',e=>{S.phone=!S.phone;e.currentTarget.setAttribute('aria-pressed',S.phone);build()});
+ let vis=true,last=performance.now();new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop()}).observe(stage);
+ const ro=new ResizeObserver(fit);ro.observe(stage);
+ function loop(){if(!vis||document.hidden)return;requestAnimationFrame(loop);const n=performance.now(),dt=Math.min(.05,(n-last)/1000);last=n;
+  if(front){const tgt=Math.round(rotY/(Math.PI*2))*Math.PI*2;rotY+=(tgt-rotY)*Math.min(1,dt*6);rotX+=(0-rotX)*Math.min(1,dt*6)}
+  else if(!drag){rotY+=vel;vel*=.94;idle+=dt;if(S.spin&&!RM&&idle>1.5&&Math.abs(vel)<.002){sw+=dt;const base=Math.round(rotY/(Math.PI*2))*Math.PI*2,tg=base-.15+.62*Math.sin(sw*.55);rotY+=(tg-rotY)*Math.min(1,dt*1.6)}}
+  root.rotation.y=rotY;root.rotation.x=rotX*.4;R.render(sc,cam)}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=performance.now();loop()}});
+ window.km3d={rebuild:build,retex,_:{R,cam,root,sc}};
+ build();$('load').hidden=true;loop();
+}
+if('IntersectionObserver' in window){const bo=new IntersectionObserver(es=>{if(es[0].isIntersecting){bo.disconnect();boot()}},{rootMargin:'400px'});bo.observe(stage)}else boot();
+}
+</script>
+</body>
+</html>
